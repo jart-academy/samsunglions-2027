@@ -79,6 +79,8 @@ function openExternally() {
     location.href = `intent://${u.host}${u.pathname}${u.search}${u.hash}#Intent;scheme=${u.protocol.replace(':', '')};package=com.android.chrome;end`;
   } else if (/KAKAOTALK/i.test(ua)) {
     location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(u.href);
+    // 넘어가지 않으면(카톡 버전에 따라) 직접 여는 방법 안내
+    setTimeout(() => { if (!document.hidden) alert('사파리로 넘어가지 않으면:\n오른쪽 아래 ··· (또는 공유) 버튼 → "다른 브라우저로 열기" 또는 "Safari로 열기"를 눌러 주세요.'); }, 1500);
   } else {
     alert('오른쪽 아래(또는 위)의 공유·더보기 버튼 → "Safari로 열기"(또는 "기본 브라우저로 열기")를 눌러 주세요.');
   }
@@ -120,7 +122,7 @@ function installCardBody() {
   if (mode === 'install') return `<p class="small muted">이 기기에 직관 노트를 앱으로 설치할 수 있어요.</p>${INSTALL_BTN.install}`;
   if (mode === 'chrome') return `<p class="small muted">앱 설치는 <b>크롬</b>에서 할 수 있어요.</p>${OPEN_BTN.chrome}`;
   if (mode === 'safari') return `<p class="small muted">아이폰은 <b>사파리</b>에서 홈 화면에 추가할 수 있어요.</p>${OPEN_BTN.safari}`;
-  if (mode === 'ios') return `<p class="small muted">사파리 공유 버튼 <b>⬆︎</b> → <b>홈 화면에 추가</b> → <b>추가</b></p>${INSTALL_BTN.ios}`;
+  if (mode === 'ios') return `<p class="small muted">사파리 공유 버튼 <b>⬆︎</b>(iOS 26은 <b>···</b> → 공유) → 목록을 위로 올려 <b>홈 화면에 추가</b> → <b>추가</b></p>${INSTALL_BTN.ios}`;
   if (mode === 'android') return `<p class="small muted">크롬 메뉴(⋮) → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b></p>${INSTALL_BTN.android}`;
   return `<p class="small muted">설치 버튼이 안 보이면:<br>
     · 이미 설치되어 있을 수 있어요. 홈 화면이나 앱 목록에서 <b>라이온즈 직관</b>을 찾아 보세요.<br>
@@ -131,13 +133,17 @@ function installCardBody() {
 function installGuide(kind) {
   document.querySelector('.guide-wrap')?.remove();
   const steps = kind === 'ios'
-    ? [['⬆︎', '화면 아래(아이패드는 위)의 <b>공유</b> 버튼을 눌러요'], ['➕', '<b>홈 화면에 추가</b>를 눌러요<br><span class="muted">안 보이면 목록을 위로 올려 보세요</span>'], ['✅', '오른쪽 위 <b>추가</b>를 누르면 끝!']]
+    ? [['⬆︎', '사파리 아래쪽 <b>공유 ⬆︎</b> 버튼을 눌러요<br><span class="muted">공유 버튼이 없으면(iOS 26) 오른쪽 아래 <b>···</b> → <b>공유</b></span>'],
+       ['👆', '나온 목록을 <b>위로 끝까지</b> 올려요<br><span class="muted">위쪽 아이콘 줄이 아니라 아래 글자 목록이에요. 줄에 <b>더 보기</b>가 있으면 눌러요</span>'],
+       ['➕', '<b>홈 화면에 추가</b>를 눌러요<br><span class="muted">그래도 없으면 목록 맨 아래 <b>작업 편집…</b>에서 홈 화면에 추가 옆 ➕</span>'],
+       ['✅', '오른쪽 위 <b>추가</b>를 누르면 끝!']]
     : [['⋮', '오른쪽 위 <b>메뉴(⋮)</b>를 눌러요'], ['📲', '<b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러요'], ['✅', '<b>설치</b>를 누르면 끝!']];
   const el = document.createElement('div');
   el.className = 'sheet-wrap guide-wrap';
   el.innerHTML = `<div class="sheet guide-sheet" role="dialog" aria-label="설치 방법"><div class="grab"></div>
     <div class="guide-head">${mImg('sd3', 'guide-m')}<h3 class="sheet-title">${kind === 'ios' ? '홈 화면에 추가하기' : '앱으로 설치하기'}</h3></div>
     <ol class="guide">${steps.map(([i, s]) => `<li><span class="g-ic">${i}</span><span>${s}</span></li>`).join('')}</ol>
+    ${kind === 'ios' ? '<p class="small muted">⚠️ 꼭 <b>사파리</b>에서 해야 해요. 카카오톡 안에서 열었다면 먼저 오른쪽 아래 <b>···</b> → <b>다른 브라우저로 열기</b>(Safari)를 눌러요.</p>' : ''}
     ${kind === 'android' ? '<p class="small muted">이미 설치했다면 홈 화면이나 앱 목록에서 <b>라이온즈 직관</b>을 찾아 열어 주세요.</p>' : '<p class="small muted">홈 화면에 생긴 <b>라이온즈 직관</b> 아이콘으로 열면 알림도 받을 수 있어요.</p>'}
     <button class="btn" data-guide-close>알겠어요</button></div>`;
   el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-guide-close]')) el.remove(); });
