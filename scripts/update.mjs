@@ -341,7 +341,8 @@ const fsVal = v => v == null ? null : 'mapValue' in v ? Object.fromEntries(Objec
   : 'arrayValue' in v ? (v.arrayValue.values || []).map(fsVal) : 'integerValue' in v ? +v.integerValue
   : Object.values(v)[0];
 async function familyDoc() {
-  const cfg = await readFile(new URL('../config.js', import.meta.url), 'utf8');
+  // 주석(// ...) 줄은 빼고 읽는다 — 예시 값이 진짜 값보다 먼저 잡히지 않게
+  const cfg = (await readFile(new URL('../config.js', import.meta.url), 'utf8')).split('\n').filter(l => !l.trim().startsWith('//')).join('\n');
   const apiKey = cfg.match(/apiKey:\s*'([^']+)'/)?.[1], project = cfg.match(/projectId:\s*'([^']+)'/)?.[1], email = cfg.match(/FAMILY_EMAIL\s*=\s*'([^']+)'/)?.[1];
   const auth = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${apiKey}`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
