@@ -614,8 +614,10 @@ button.medal-card:active { transform: scale(.97); }
 .party.draw .burst { background: repeating-conic-gradient(rgba(230,230,240,.28) 0 10deg, rgba(230,230,240,0) 10deg 20deg); }
 .duo { display: flex; justify-content: center; align-items: flex-end; gap: 0; }
 .party.draw .party-m { height: 170px; }
+/* 라온(머리가 큰 아기 사자)은 작게, 핑크레오는 크게 해서 키를 맞춤 */
+.party.draw .party-m.tuk { height: 128px; }
 .party.draw .party-m.tuk { animation: fromL .7s cubic-bezier(.2,1.4,.4,1) both, hiL 1.6s .8s ease-in-out infinite; }
-.party.draw .party-m.dong { height: 160px; margin-left: -18px; animation: fromR .7s cubic-bezier(.2,1.4,.4,1) both, hiR 1.6s .8s ease-in-out infinite; }
+.party.draw .party-m.dong { height: 172px; margin-left: -6px; animation: fromR .7s cubic-bezier(.2,1.4,.4,1) both, hiR 1.6s .8s ease-in-out infinite; }
 @keyframes fromL { from { transform: translateX(-160px) rotate(-14deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes fromR { from { transform: translateX(160px) rotate(14deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes hiL { 0%, 100% { transform: rotate(0); } 25% { transform: translate(8px, -14px) rotate(8deg); } 50% { transform: rotate(0); } }
@@ -625,8 +627,9 @@ button.medal-card:active { transform: scale(.97); }
 .party.draw .party-card p { color: #b4d2ed; }
 .party.draw .party-card p.sub { font-size: 13.5px; font-weight: 600; color: #e9ecf0; margin-top: 0; animation-delay: .8s; }
 .m-duo { display: flex; flex: none; }
-.m-duo .mascot { height: 56px; }
-.m-duo .mascot + .mascot { margin-left: -12px; }
+.m-duo .mascot { height: 46px; align-self: flex-end; }
+.m-duo .mascot + .mascot { height: 62px; }
+.m-duo .mascot + .mascot { margin-left: -6px; }
 @media (prefers-reduced-motion: reduce) { .party.draw .party-m { animation: none; } }
 /* 우천취소 (우산 쓴 마스코트) */
 .umb-dong { position: relative; display: inline-block; aspect-ratio: 100 / 192.8; height: 260px; }
@@ -651,7 +654,7 @@ button.medal-card:active { transform: scale(.97); }
 .cheer-m { position: relative; display: inline-block; }
 .party.cheer .party-m { height: 230px; animation: jumpin .7s cubic-bezier(.2,1.6,.4,1) both, pump .7s .8s ease-in-out infinite; }
 @keyframes pump { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-14px) rotate(-5deg); } 50% { transform: translateY(0) rotate(0); } 75% { transform: translateY(-8px) rotate(4deg); } }
-.cheer-m .flag { position: absolute; right: -58px; top: -6px; padding: 6px 12px 6px 10px; font-size: 13px; font-weight: 900; letter-spacing: .08em; color: #0d2e59;
+.cheer-m .flag { position: absolute; right: -64px; top: 58px; padding: 6px 12px 6px 10px; font-size: 13px; font-weight: 900; letter-spacing: .08em; color: #0d2e59;
   background: linear-gradient(180deg, #e1eaf6, #b4d2ed); border: 2px solid #0d2e59; border-radius: 4px 10px 10px 4px; box-shadow: 0 4px 10px rgba(0,0,0,.3);
   transform-origin: 0 50%; animation: pop .4s .6s both, wave 1s 1s ease-in-out infinite; }
 @keyframes wave { 0%, 100% { transform: rotate(-8deg) skewY(-3deg); } 50% { transform: rotate(6deg) skewY(3deg); } }

@@ -307,8 +307,8 @@ const MASCOT = { tuk: '블레오', dong: '핑크레오' };
 const POSES = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'sd1', 'sd2', 'sd3', 'sd4'];
 const mascotOn = () => MASCOT_FILES && prefs.mascot !== false;
 const mImg = (k, cls = '', alt = '') => mascotOn() ? `<img class="mascot ${cls}" src="icons/mascot/${k}.webp" alt="${alt}" aria-hidden="${alt ? 'false' : 'true'}" loading="lazy" decoding="async">` : '';
-// 홈 카드에는 카드 안에 쏙 들어가는 포즈만 (옆으로 넓은 a4·a5·a6 제외)
-const HERO_POSES = ['a1', 'a2', 'a3', 'a7', 'a8', 'sd1', 'sd2', 'sd3', 'sd4'];
+// 홈 카드에는 카드 안에 쏙 들어가는 포즈만 (옆으로 넓은 a3·a4·a5·a6 제외)
+const HERO_POSES = ['a1', 'a2', 'a7', 'a8', 'sd1', 'sd2', 'sd3', 'sd4'];
 // 앱을 열 때마다(새로고침 포함) 새 포즈. 쓰는 동안은 그대로, 직전 포즈와는 겹치지 않게
 const OPEN_POSE = (() => {
   const last = localStorage.getItem('lions2027:lastPose');
@@ -320,13 +320,13 @@ const OPEN_POSE = (() => {
 const dayPose = () => OPEN_POSE;
 const mPair = () => mascotOn() ? `<div class="mpair">${mImg('tuk', '', '블레오')}${mImg('dong', '', '핑크레오')}</div>` : '';
 const mEmpty = (pose = 'sd3') => mascotOn() ? `<img class="mascot empty-m" src="icons/mascot/${pose}.webp" alt="" aria-hidden="true" loading="lazy"><br>` : '';
-const UMBRELLA = `<svg class="umb" viewBox="0 -58 100 192.8" aria-hidden="true"><g transform="translate(90 74) rotate(-20)"><g class="umb-top" transform="translate(0 -84)">
+const UMBRELLA = `<svg class="umb" viewBox="0 -58 100 192.8" aria-hidden="true"><g transform="translate(32 40) rotate(10)"><g class="umb-top" transform="translate(0 -84)">
   <path d="M0 -6 V86" stroke="#081f3c" stroke-width="5" stroke-linecap="round"/><path d="M0 -6 V86" stroke="#5f90bb" stroke-width="2.6" stroke-linecap="round"/>
   <path d="M-54 0 C-52 -30 -28 -46 0 -46 C28 -46 52 -30 54 0 C48 -5 41 -5 36 0 C30 -5 23 -5 18 0 C12 -5 6 -5 0 0 C-6 -5 -12 -5 -18 0 C-23 -5 -30 -5 -36 0 C-41 -5 -48 -5 -54 0 Z" fill="#205293" stroke="#081f3c" stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M0 -46 C-10 -36 -17 -18 -18 0 C-12 -5 -6 -5 0 0 C6 -5 12 -5 18 0 C17 -18 10 -36 0 -46 Z" fill="#f5f9fe" stroke="#081f3c" stroke-width="2" stroke-linejoin="round"/>
   <path d="M0 -46 C-28 -46 -52 -30 -54 0 C-48 -5 -41 -5 -36 0 C-35 -20 -22 -38 0 -46Z" fill="#407dcd" opacity=".6"/>
   <circle cx="0" cy="-48" r="3.2" fill="#b4d2ed" stroke="#081f3c" stroke-width="1.8"/></g></g></svg>`;
-// 우산 쓴 핑크레오 (우산은 직접 그린 SVG)
+// 우산 쓴 핑크레오 (우산은 직접 그린 SVG, 글러브 낀 두 손에 손잡이를 맞춤)
 const umbDong = (cls = '') => `<span class="umb-dong ${cls}">${UMBRELLA}<img src="icons/mascot/sd2.webp" alt="우산 쓴 핑크레오"></span>`;
 const RES_LINE = { W: ['a2', '블레오', '이겼다! 오늘도 라이온즈 최고! (눌러서 축하 다시 보기)'], L: ['sd4', '핑크레오', '괜찮아요, 다음 경기에서 이겨요! (눌러서 위로받기)'], D: ['sd1', '라온·핑크레오', '끝까지 팽팽했던 승부! (눌러서 다시 보기)'] };
 
