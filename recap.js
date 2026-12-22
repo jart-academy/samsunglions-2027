@@ -46,7 +46,7 @@ function goldText(c, s, x, y, size) {
   c.font = `800 ${size}px ${NUM}`; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
   const g = c.createLinearGradient(0, y - size * .8, 0, y);
   g.addColorStop(0, '#e1eaf6'); g.addColorStop(.5, '#b4d2ed'); g.addColorStop(1, '#527fa6');
-  c.fillStyle = '#0d2e59'; c.fillText(s, x, y + 3);
+  c.fillStyle = '#004a88'; c.fillText(s, x, y + 3);
   c.fillStyle = g; c.fillText(s, x, y);
   return c.measureText(s).width;
 }
@@ -64,7 +64,7 @@ function fairyPill(c, x, y, w, m, label) {
   const g = c.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, 'rgba(180,210,237,.97)'); g.addColorStop(1, 'rgba(180,210,237,.75)');
   rr(c, x, y, w, 30, 14); c.fillStyle = g; c.fill();
   avatar(c, x + 17, y + 15, 11, m);
-  txt(c, label, x + 34, y + 20, { size: 12, weight: 800, color: '#0d2e59', max: w - 42 });
+  txt(c, label, x + 34, y + 20, { size: 12, weight: 800, color: '#004a88', max: w - 42 });
 }
 
 export async function drawRecap(d) {
@@ -80,7 +80,7 @@ export async function drawRecap(d) {
   // 배경
   rr(c, 0, 0, W, H, 22); c.save(); c.clip();
   const bg = c.createRadialGradient(W * .85, 0, 10, W * .85, 0, H * 1.05);
-  bg.addColorStop(0, '#407dcd'); bg.addColorStop(.45, '#205293'); bg.addColorStop(1, '#0b274c');
+  bg.addColorStop(0, '#3a8ee0'); bg.addColorStop(.45, '#0066b3'); bg.addColorStop(1, '#0b274c');
   c.fillStyle = bg; c.fillRect(0, 0, W, H);
   c.save(); c.translate(W / 2, H / 2); c.rotate(-25 * Math.PI / 180); c.fillStyle = 'rgba(255,255,255,.035)';
   for (let i = -30; i < 30; i++) c.fillRect(i * 28, -H, 14, H * 2);
