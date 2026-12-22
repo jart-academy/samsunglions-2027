@@ -241,7 +241,7 @@ function celebrate(g) {
     : win ? (names ? names + ' 직관 승리!' : '오늘도 라이온즈 최고!')
     : draw ? (names ? `${names}, 끝까지 함께해서 고마워요` : '끝까지 팽팽했던 승부!')
     : (names ? `${names}, 오늘도 응원 고마워요` : '다음 경기에서 꼭 이겨요!');
-  const colors = ['#b4d2ed', '#3a8ee0', '#ffffff', '#5f90bb', '#0066b3'];
+  const colors = ['#d2d4d7', '#3a8ee0', '#ffffff', '#5f90bb', '#0066b3'];
   const bits = rain
     ? Array.from({ length: 60 }, (_, i) => `<u style="left:${(i * 31 + 3) % 100}%;animation-delay:${(i % 15) * 0.07}s;animation-duration:${0.55 + (i % 5) * 0.08}s;height:${14 + (i % 4) * 6}px"></u>`).join('')
     : win || draw
@@ -351,7 +351,7 @@ const UMBRELLA = `<svg class="umb" viewBox="0 -58 100 192.8" aria-hidden="true">
   <path d="M-54 0 C-52 -30 -28 -46 0 -46 C28 -46 52 -30 54 0 C48 -5 41 -5 36 0 C30 -5 23 -5 18 0 C12 -5 6 -5 0 0 C-6 -5 -12 -5 -18 0 C-23 -5 -30 -5 -36 0 C-41 -5 -48 -5 -54 0 Z" fill="#0066b3" stroke="#00214a" stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M0 -46 C-10 -36 -17 -18 -18 0 C-12 -5 -6 -5 0 0 C6 -5 12 -5 18 0 C17 -18 10 -36 0 -46 Z" fill="#f5f9fe" stroke="#00214a" stroke-width="2" stroke-linejoin="round"/>
   <path d="M0 -46 C-28 -46 -52 -30 -54 0 C-48 -5 -41 -5 -36 0 C-35 -20 -22 -38 0 -46Z" fill="#3a8ee0" opacity=".6"/>
-  <circle cx="0" cy="-48" r="3.2" fill="#b4d2ed" stroke="#00214a" stroke-width="1.8"/></g></g></svg>`;
+  <circle cx="0" cy="-48" r="3.2" fill="#d2d4d7" stroke="#00214a" stroke-width="1.8"/></g></g></svg>`;
 // 우산 쓴 핑크레오 (우산은 직접 그린 SVG, 글러브 낀 두 손에 손잡이를 맞춤)
 const umbDong = (cls = '') => `<span class="umb-dong ${cls}">${UMBRELLA}<img src="icons/mascot/sd2.webp" alt="우산 쓴 핑크레오"></span>`;
 const RES_LINE = { W: ['a2', '블레오', '이겼다! 오늘도 라이온즈 최고! (눌러서 축하 다시 보기)'], L: ['sd4', '핑크레오', '괜찮아요, 다음 경기에서 이겨요! (눌러서 위로받기)'], D: ['sd1', '라온·핑크레오', '끝까지 팽팽했던 승부! (눌러서 다시 보기)'] };

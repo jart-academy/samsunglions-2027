@@ -1,6 +1,6 @@
 // 오프라인에서도 열리도록 앱 파일을 저장해 둡니다.
 // 파일을 고친 뒤 배포할 때는 VERSION 숫자를 올려 주세요.
-const VERSION = 'v6';
+const VERSION = 'v7';
 const CACHE = `lions2027-${VERSION}`;
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './games.js', './recap.js', './schedule.js', './store.js', './config.js',

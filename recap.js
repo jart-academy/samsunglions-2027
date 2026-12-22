@@ -45,7 +45,7 @@ function txt(c, s, x, y, { size = 12, weight = 700, color = '#fff', font = KR, a
 function goldText(c, s, x, y, size) {
   c.font = `800 ${size}px ${NUM}`; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
   const g = c.createLinearGradient(0, y - size * .8, 0, y);
-  g.addColorStop(0, '#e1eaf6'); g.addColorStop(.5, '#b4d2ed'); g.addColorStop(1, '#527fa6');
+  g.addColorStop(0, '#f1f2f3'); g.addColorStop(.5, '#d2d4d7'); g.addColorStop(1, '#8e9094');
   c.fillStyle = '#004a88'; c.fillText(s, x, y + 3);
   c.fillStyle = g; c.fillText(s, x, y);
   return c.measureText(s).width;
@@ -56,12 +56,12 @@ function avatar(c, x, y, r, m) {
 }
 function statBox(c, x, y, w, label, value) {
   rr(c, x, y, w, 46, 12); c.fillStyle = 'rgba(255,255,255,.1)'; c.fill();
-  c.strokeStyle = 'rgba(180,210,237,.38)'; c.lineWidth = 1; c.stroke();
+  c.strokeStyle = 'rgba(206,208,212,.38)'; c.lineWidth = 1; c.stroke();
   txt(c, label, x + 9, y + 16, { size: 10, weight: 500, color: '#d9e2ed' });
   txt(c, value, x + 9, y + 36, { size: 15, weight: 800, max: w - 16 });
 }
 function fairyPill(c, x, y, w, m, label) {
-  const g = c.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, 'rgba(180,210,237,.97)'); g.addColorStop(1, 'rgba(180,210,237,.75)');
+  const g = c.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, 'rgba(206,208,212,.97)'); g.addColorStop(1, 'rgba(206,208,212,.75)');
   rr(c, x, y, w, 30, 14); c.fillStyle = g; c.fill();
   avatar(c, x + 17, y + 15, 11, m);
   txt(c, label, x + 34, y + 20, { size: 12, weight: 800, color: '#004a88', max: w - 42 });
@@ -89,7 +89,7 @@ export async function drawRecap(d) {
   // 머리
   const P = 20;
   if (emb) c.drawImage(emb, P, 22, 46, 46 * emb.height / emb.width);
-  txt(c, d.month ? `${MON[d.month]} ${d.season} RECAP` : `${d.season} SEASON RECAP`, 76, 36, { size: 10, color: '#b4d2ed', spacing: 2.2 });
+  txt(c, d.month ? `${MON[d.month]} ${d.season} RECAP` : `${d.season} SEASON RECAP`, 76, 36, { size: 10, color: '#d2d4d7', spacing: 2.2 });
   txt(c, d.month ? `${d.month}월 직관 결산` : '우리 직관 결산', 76, 60, { size: 20, weight: 900 });
 
   // 큰 숫자
@@ -118,7 +118,7 @@ export async function drawRecap(d) {
   // 아래쪽
   let y = by + 62;
   if (d.month) {
-    rr(c, P, y, 220, 66, 14); c.fillStyle = 'rgba(255,255,255,.1)'; c.fill(); c.strokeStyle = 'rgba(180,210,237,.38)'; c.stroke();
+    rr(c, P, y, 220, 66, 14); c.fillStyle = 'rgba(255,255,255,.1)'; c.fill(); c.strokeStyle = 'rgba(206,208,212,.38)'; c.stroke();
     txt(c, '이달의 베스트 직관', P + 11, y + 18, { size: 11, weight: 500, color: '#d9e2ed' });
     if (d.best) {
       const b = d.best;
@@ -132,7 +132,7 @@ export async function drawRecap(d) {
     for (const p of d.per.slice(0, 5)) {
       avatar(c, P + 11, y + 11, 11, p);
       txt(c, `${p.name} · ${p.r.n}경기`, P + 30, y + 16, { size: 12, weight: 500, max: 120 });
-      txt(c, pctTxt(p.r), P + 188, y + 18, { size: 19, weight: 800, font: NUM, color: '#b4d2ed', align: 'right' });
+      txt(c, pctTxt(p.r), P + 188, y + 18, { size: 19, weight: 800, font: NUM, color: '#d2d4d7', align: 'right' });
       c.fillStyle = 'rgba(255,255,255,.14)'; c.fillRect(P, y + 26, 188, 1);
       y += 31;
     }
@@ -153,6 +153,6 @@ export async function drawRecap(d) {
   c.restore();
 
   // 금색 테두리
-  rr(c, 1, 1, W - 2, H - 2, 21); c.strokeStyle = 'rgba(180,210,237,.8)'; c.lineWidth = 2; c.stroke();
+  rr(c, 1, 1, W - 2, H - 2, 21); c.strokeStyle = 'rgba(206,208,212,.8)'; c.lineWidth = 2; c.stroke();
   return cv;
 }
