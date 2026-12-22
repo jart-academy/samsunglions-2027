@@ -1,0 +1,23 @@
+{
+  "name": "삼성 라이온즈 2027 직관 노트",
+  "short_name": "라이온즈 직관",
+  "description": "삼성 라이온즈 2027 일정 · 직관 기록 · 직관 승률",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f3f5",
+  "theme_color": "#1b4781",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "다음 경기", "short_name": "일정", "url": "./?tab=schedule", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "직관 승률", "short_name": "직관", "url": "./?tab=stats", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "선수 기록", "short_name": "선수", "url": "./?tab=players", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "KBO 순위", "short_name": "순위", "url": "./?tab=standings", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

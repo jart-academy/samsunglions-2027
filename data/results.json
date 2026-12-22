@@ -1,0 +1,1090 @@
+{
+ "season": 2027,
+ "updatedAt": "2026-12-22T07:06:37.916Z",
+ "published": true,
+ "source": "KBO 공식 홈페이지",
+ "games": [
+  {
+   "date": "2027-03-20",
+   "opp": "NC",
+   "home": true,
+   "venue": "대구",
+   "time": "14:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-03-21",
+   "opp": "NC",
+   "home": true,
+   "venue": "대구",
+   "time": "14:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-03-23",
+   "opp": "롯데",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-03-24",
+   "opp": "롯데",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-03-25",
+   "opp": "롯데",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-03-26",
+   "opp": "키움",
+   "home": false,
+   "venue": "고척",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-03-27",
+   "opp": "키움",
+   "home": false,
+   "venue": "고척",
+   "time": "17:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-03-28",
+   "opp": "키움",
+   "home": false,
+   "venue": "고척",
+   "time": "14:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-03-30",
+   "opp": "LG",
+   "home": false,
+   "venue": "잠실",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-03-31",
+   "opp": "LG",
+   "home": false,
+   "venue": "잠실",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-01",
+   "opp": "LG",
+   "home": false,
+   "venue": "잠실",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-02",
+   "opp": "한화",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-03",
+   "opp": "한화",
+   "home": true,
+   "venue": "대구",
+   "time": "17:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-04",
+   "opp": "한화",
+   "home": true,
+   "venue": "대구",
+   "time": "14:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-06",
+   "opp": "KIA",
+   "home": false,
+   "venue": "광주",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-07",
+   "opp": "KIA",
+   "home": false,
+   "venue": "광주",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-08",
+   "opp": "KIA",
+   "home": false,
+   "venue": "광주",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-09",
+   "opp": "KT",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-10",
+   "opp": "KT",
+   "home": true,
+   "venue": "대구",
+   "time": "17:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-11",
+   "opp": "KT",
+   "home": true,
+   "venue": "대구",
+   "time": "14:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-13",
+   "opp": "두산",
+   "home": false,
+   "venue": "잠실",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-14",
+   "opp": "두산",
+   "home": false,
+   "venue": "잠실",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-15",
+   "opp": "두산",
+   "home": false,
+   "venue": "잠실",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-16",
+   "opp": "SSG",
+   "home": false,
+   "venue": "문학",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-17",
+   "opp": "SSG",
+   "home": false,
+   "venue": "문학",
+   "time": "17:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-18",
+   "opp": "SSG",
+   "home": false,
+   "venue": "문학",
+   "time": "14:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-20",
+   "opp": "KIA",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-21",
+   "opp": "KIA",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-22",
+   "opp": "KIA",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-23",
+   "opp": "한화",
+   "home": false,
+   "venue": "대전",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-24",
+   "opp": "한화",
+   "home": false,
+   "venue": "대전",
+   "time": "17:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-25",
+   "opp": "한화",
+   "home": false,
+   "venue": "대전",
+   "time": "14:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-27",
+   "opp": "LG",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-28",
+   "opp": "LG",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-29",
+   "opp": "LG",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-04-30",
+   "opp": "두산",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-01",
+   "opp": "두산",
+   "home": true,
+   "venue": "대구",
+   "time": "14:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-02",
+   "opp": "두산",
+   "home": true,
+   "venue": "대구",
+   "time": "14:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-04",
+   "opp": "롯데",
+   "home": false,
+   "venue": "사직",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-05",
+   "opp": "롯데",
+   "home": false,
+   "venue": "사직",
+   "time": "14:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-06",
+   "opp": "롯데",
+   "home": false,
+   "venue": "사직",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-07",
+   "opp": "키움",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-08",
+   "opp": "키움",
+   "home": true,
+   "venue": "대구",
+   "time": "17:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-09",
+   "opp": "키움",
+   "home": true,
+   "venue": "대구",
+   "time": "14:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-11",
+   "opp": "SSG",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-12",
+   "opp": "SSG",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-13",
+   "opp": "SSG",
+   "home": true,
+   "venue": "대구",
+   "time": "14:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-14",
+   "opp": "NC",
+   "home": false,
+   "venue": "창원",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-15",
+   "opp": "NC",
+   "home": false,
+   "venue": "창원",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-16",
+   "opp": "NC",
+   "home": false,
+   "venue": "창원",
+   "time": "14:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-18",
+   "opp": "KT",
+   "home": false,
+   "venue": "수원",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-19",
+   "opp": "KT",
+   "home": false,
+   "venue": "수원",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-20",
+   "opp": "KT",
+   "home": false,
+   "venue": "수원",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-21",
+   "opp": "SSG",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-22",
+   "opp": "SSG",
+   "home": true,
+   "venue": "대구",
+   "time": "17:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-23",
+   "opp": "SSG",
+   "home": true,
+   "venue": "대구",
+   "time": "14:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-25",
+   "opp": "LG",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-26",
+   "opp": "LG",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-27",
+   "opp": "LG",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-28",
+   "opp": "KT",
+   "home": false,
+   "venue": "수원",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-29",
+   "opp": "KT",
+   "home": false,
+   "venue": "수원",
+   "time": "17:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-05-30",
+   "opp": "KT",
+   "home": false,
+   "venue": "수원",
+   "time": "14:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-01",
+   "opp": "NC",
+   "home": false,
+   "venue": "창원",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-02",
+   "opp": "NC",
+   "home": false,
+   "venue": "창원",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-03",
+   "opp": "NC",
+   "home": false,
+   "venue": "창원",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-04",
+   "opp": "키움",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-05",
+   "opp": "키움",
+   "home": true,
+   "venue": "대구",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-06",
+   "opp": "키움",
+   "home": true,
+   "venue": "대구",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-08",
+   "opp": "두산",
+   "home": false,
+   "venue": "잠실",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-09",
+   "opp": "두산",
+   "home": false,
+   "venue": "잠실",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-10",
+   "opp": "두산",
+   "home": false,
+   "venue": "잠실",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-11",
+   "opp": "한화",
+   "home": false,
+   "venue": "대전",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-12",
+   "opp": "한화",
+   "home": false,
+   "venue": "대전",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-13",
+   "opp": "한화",
+   "home": false,
+   "venue": "대전",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-15",
+   "opp": "KT",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-16",
+   "opp": "KT",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-17",
+   "opp": "KT",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-18",
+   "opp": "롯데",
+   "home": false,
+   "venue": "사직",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-19",
+   "opp": "롯데",
+   "home": false,
+   "venue": "사직",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-20",
+   "opp": "롯데",
+   "home": false,
+   "venue": "사직",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-22",
+   "opp": "두산",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-23",
+   "opp": "두산",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-24",
+   "opp": "두산",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-25",
+   "opp": "KIA",
+   "home": false,
+   "venue": "광주",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-26",
+   "opp": "KIA",
+   "home": false,
+   "venue": "광주",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-27",
+   "opp": "KIA",
+   "home": false,
+   "venue": "광주",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-29",
+   "opp": "키움",
+   "home": false,
+   "venue": "고척",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-06-30",
+   "opp": "키움",
+   "home": false,
+   "venue": "고척",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-01",
+   "opp": "키움",
+   "home": false,
+   "venue": "고척",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-08",
+   "opp": "NC",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-09",
+   "opp": "NC",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-10",
+   "opp": "NC",
+   "home": true,
+   "venue": "대구",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-11",
+   "opp": "NC",
+   "home": true,
+   "venue": "대구",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-13",
+   "opp": "한화",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-14",
+   "opp": "한화",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-15",
+   "opp": "한화",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-16",
+   "opp": "LG",
+   "home": false,
+   "venue": "잠실",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-17",
+   "opp": "LG",
+   "home": false,
+   "venue": "잠실",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-18",
+   "opp": "LG",
+   "home": false,
+   "venue": "잠실",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-20",
+   "opp": "SSG",
+   "home": false,
+   "venue": "문학",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-21",
+   "opp": "SSG",
+   "home": false,
+   "venue": "문학",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-22",
+   "opp": "SSG",
+   "home": false,
+   "venue": "문학",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-23",
+   "opp": "롯데",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-24",
+   "opp": "롯데",
+   "home": true,
+   "venue": "대구",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-25",
+   "opp": "롯데",
+   "home": true,
+   "venue": "대구",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-27",
+   "opp": "KIA",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-28",
+   "opp": "KIA",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-29",
+   "opp": "KIA",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-30",
+   "opp": "두산",
+   "home": false,
+   "venue": "잠실",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-07-31",
+   "opp": "두산",
+   "home": false,
+   "venue": "잠실",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-01",
+   "opp": "두산",
+   "home": false,
+   "venue": "잠실",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-03",
+   "opp": "KT",
+   "home": false,
+   "venue": "수원",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-04",
+   "opp": "KT",
+   "home": false,
+   "venue": "수원",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-05",
+   "opp": "KT",
+   "home": false,
+   "venue": "수원",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-06",
+   "opp": "KIA",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-07",
+   "opp": "KIA",
+   "home": true,
+   "venue": "대구",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-08",
+   "opp": "KIA",
+   "home": true,
+   "venue": "대구",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-10",
+   "opp": "NC",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-11",
+   "opp": "NC",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-12",
+   "opp": "NC",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-13",
+   "opp": "한화",
+   "home": false,
+   "venue": "대전",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-14",
+   "opp": "한화",
+   "home": false,
+   "venue": "대전",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-15",
+   "opp": "한화",
+   "home": false,
+   "venue": "대전",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-17",
+   "opp": "키움",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-18",
+   "opp": "키움",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-19",
+   "opp": "키움",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-20",
+   "opp": "LG",
+   "home": true,
+   "venue": "대구",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-21",
+   "opp": "LG",
+   "home": true,
+   "venue": "대구",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-22",
+   "opp": "LG",
+   "home": true,
+   "venue": "대구",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-24",
+   "opp": "SSG",
+   "home": false,
+   "venue": "문학",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-25",
+   "opp": "SSG",
+   "home": false,
+   "venue": "문학",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-26",
+   "opp": "SSG",
+   "home": false,
+   "venue": "문학",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-27",
+   "opp": "롯데",
+   "home": false,
+   "venue": "사직",
+   "time": "18:30",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-28",
+   "opp": "롯데",
+   "home": false,
+   "venue": "사직",
+   "time": "18:00",
+   "status": "scheduled"
+  },
+  {
+   "date": "2027-08-29",
+   "opp": "롯데",
+   "home": false,
+   "venue": "사직",
+   "time": "18:00",
+   "status": "scheduled"
+  }
+ ],
+ "pre": [],
+ "post": []
+}

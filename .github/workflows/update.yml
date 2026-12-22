@@ -1,0 +1,57 @@
+name: 경기 결과·순위 업데이트 & 배포
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '40 14 * * *'   # 매일 23:40 (한국시간) — 경기 종료 후
+    - cron: '10 4 * * *'    # 매일 13:10 (한국시간) — 늦게 끝난 경기, 순연 일정 반영
+    - cron: '0 15 * * *'    # 매일 00:00 (한국시간) — 다음 날 선발투수 발표 반영
+    - cron: '0 0 * * *'     # 매일 09:00 (한국시간) — 예매 알림 (7일 뒤 직관 경기, 11시 예매 오픈 전)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 알림 도구 설치
+        run: npm install --no-save --no-audit --no-fund web-push@3
+        continue-on-error: true
+      - name: KBO 데이터 가져오기 · 알림 보내기
+        run: node scripts/update.mjs
+        continue-on-error: true
+        env:
+          FAMILY_PASSWORD: ${{ secrets.FAMILY_PASSWORD }}
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+      - name: 변경 사항 커밋
+        run: |
+          if [ -n "$(git status --porcelain data)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data
+            git commit -m "경기 결과·순위 자동 업데이트"
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
