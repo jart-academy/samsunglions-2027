@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T15:31:02.628Z",
+ "updatedAt": "2026-12-22T15:37:30.019Z",
  "club": [
   {
    "id": "c1017391",
@@ -133,6 +133,17 @@
    "nv": "https://m.sports.naver.com/kbaseball/article/109/0005655989"
   },
   {
+   "id": "b삼성라이온즈,내년3월20일홈에서2027정규시",
+   "t": "삼성 라이온즈, 내년 3월 20일 홈에서 2027 정규시즌 개막전",
+   "src": "영남일보 on MSN",
+   "at": "2026.12.20 05:48",
+   "sum": "프로야구 삼성 라이온즈의 내년 정규시즌 개막전이 3월 20일 대구삼성라이온즈파크에서 열린다. KBO는 지난 18일 '2027 KBO 정규시즌 경기 일정'을 발표했다. 2027 KBO 정규시즌은 팀당 144경기씩 총 720경기를 치른다..",
+   "img": "",
+   "url": "https://www.msn.com/ko-kr/sports/baseball/%EC%82%BC%EC%84%B1-%EB%9D%BC%EC%9D%B4%EC%98%A8%EC%A6%88-%EB%82%B4%EB%85%84-3%EC%9B%94-20%EC%9D%BC-%ED%99%88%EC%97%90%EC%84%9C-2027-%EC%A0%95%EA%B7%9C%EC%8B%9C%EC%A6%8C-%EA%B0%9C%EB%A7%89%EC%A0%84/ar-AA2jYbXl",
+   "rich": 1,
+   "nv": "https://m.sports.naver.com/kbaseball/article/382/0001311506"
+  },
+  {
    "id": "b강민호,은퇴고민고백…\"삼성미래위해후배에게길열",
    "t": "강민호, 은퇴 고민 고백…\"삼성 미래 위해 후배에게 길 열어줘야 하나\"",
    "src": "파이낸셜뉴스",
@@ -175,6 +186,17 @@
    "url": "https://www.yna.co.kr/view/AKR20261218119400007",
    "rich": 1,
    "nv": "https://m.sports.naver.com/kbaseball/article/001/0016507904"
+  },
+  {
+   "id": "b[부고]홍승원(삼성라이온즈투수)씨부친상",
+   "t": "[부고] 홍승원(삼성 라이온즈 투수)씨 부친상",
+   "src": "스타뉴스",
+   "at": "2026.12.18 16:13",
+   "sum": "■ 홍상범씨 별세, 홍승원(삼성 라이온즈 투수)씨 부친상 = 18일, 빈소 인천세종병원 장례식장 특2호실(인천 계양구 계양문화로 20), 발인 20일 오전 6시, 장지 미정, 032-240-8400.",
+   "img": "https://menu.starnewskorea.com/starnews24/static/images/og_starnews.jpg",
+   "url": "https://www.starnewskorea.com/sports/2026/12/18/2026121815013091148",
+   "rich": 1,
+   "nv": "https://m.sports.naver.com/kbaseball/article/108/0003496267"
   }
  ]
 }
