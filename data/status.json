@@ -2,28 +2,29 @@
  "jobs": {
   "results": {
    "ok": true,
-   "lastOk": "2026-12-22T14:56:33.171Z"
+   "lastOk": "2026-12-22T15:05:51.852Z"
   },
   "standings": {
    "ok": true,
-   "lastOk": "2026-12-22T14:56:33.542Z"
+   "lastOk": "2026-12-22T15:05:52.176Z"
   },
   "players": {
    "ok": true,
-   "lastOk": "2026-12-22T14:56:44.269Z"
+   "lastOk": "2026-12-22T15:06:04.834Z"
   },
   "box": {
    "ok": true,
-   "lastOk": "2026-12-22T14:56:44.270Z"
+   "lastOk": "2026-12-22T15:06:04.835Z"
   },
   "push": {
-   "ok": true,
-   "lastOk": "2026-12-22T14:56:48.383Z"
+   "ok": false,
+   "lastOk": "2026-12-22T14:56:48.383Z",
+   "error": "가족 계정 로그인 실패: API key not valid. Please pass a valid API key. (입력된 코드 길이 6자)"
   },
   "news": {
    "ok": true,
-   "lastOk": "2026-12-22T14:56:48.383Z"
+   "lastOk": "2026-12-22T15:06:11.644Z"
   }
  },
- "checkedAt": "2026-12-22T14:56:48.383Z"
+ "checkedAt": "2026-12-22T15:06:11.734Z"
 }
