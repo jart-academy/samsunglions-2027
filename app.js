@@ -80,42 +80,68 @@ function openExternally() {
   } else if (/KAKAOTALK/i.test(ua)) {
     location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(u.href);
   } else {
-    alert('오른쪽 아래(또는 위)의 공유 버튼 → "Safari로 열기"를 눌러 주세요.');
+    alert('오른쪽 아래(또는 위)의 공유·더보기 버튼 → "Safari로 열기"(또는 "기본 브라우저로 열기")를 눌러 주세요.');
   }
 }
+// 설치 단계: 카카오톡 등 앱 안 브라우저 → 크롬/사파리로 열기 → 앱으로 설치하기/홈 화면에 추가
+const isAndroid = () => /Android/i.test(navigator.userAgent);
 function installMode() {
   if (isStandalone()) return null;
   if (installPrompt) return 'install';
   if (needsChrome()) return 'chrome';
   if (needsSafari()) return 'safari';
   if (isIOS()) return 'ios';
+  if (isAndroid()) return 'android';  // 크롬인데 설치 창이 아직 안 뜬 경우: 메뉴로 설치하는 방법 안내
   return null;
 }
+const OPEN_BTN = { chrome: '<button class="btn" data-action="open-ext">크롬에서 열기</button>', safari: '<button class="btn" data-action="open-ext">사파리에서 열기</button>' };
+const INSTALL_BTN = { install: '<button class="btn" data-action="install">앱으로 설치하기</button>',
+  android: '<button class="btn" data-action="guide-android">앱으로 설치하기</button>', ios: '<button class="btn" data-action="guide-ios">홈 화면에 추가</button>' };
 function installBanner() {
   const mode = installMode();
-  if (!mode || prefs.installHidden) return '';
-  const sub = { install: '홈 화면에서 바로 열리고, 주소창 없이 앱처럼 써요', chrome: 'Chrome에서 열면 설치할 수 있어요',
-    safari: 'Safari에서 열면 홈 화면에 추가할 수 있어요', ios: '아래 공유 버튼 <b>⬆︎</b> → <b>홈 화면에 추가</b>' }[mode];
-  const btn = mode === 'install' ? '<button class="btn" data-action="install">앱으로 설치하기</button>'
-    : mode === 'chrome' ? '<button class="btn" data-action="open-ext">Chrome으로 열기</button>'
-    : mode === 'safari' ? '<button class="btn" data-action="open-ext">Safari로 열기</button>' : '';
-  return `<section class="card install-cta">
-    <span class="install-emoji" aria-hidden="true">📲</span>
-    <span class="install-text"><b>직관 노트를 앱으로 설치하세요</b><span class="muted small">${sub}</span></span>
-    ${btn}
-    <button class="x-btn" data-action="install-hide" aria-label="닫기" title="다시 보지 않기">✕</button>
+  // 앱 안 브라우저(카카오톡 등)에서는 닫아 둔 적이 있어도 항상 보여 준다 (거기서는 설치가 안 되니까)
+  const inApp = mode === 'chrome' || mode === 'safari';
+  if (!mode || (prefs.installHidden && !inApp)) return '';
+  const where = inAppBrowser() || '이 브라우저';
+  const title = inApp ? `${mode === 'chrome' ? '크롬' : '사파리'}에서 열어 주세요` : '직관 노트를 앱으로 설치하세요';
+  const sub = inApp ? `${esc(where)} 안에서는 앱 설치가 안 돼요. ${mode === 'chrome' ? '크롬' : '사파리'}에서 열면 <b>${mode === 'chrome' ? '앱으로 설치하기' : '홈 화면에 추가'}</b>를 할 수 있어요`
+    : { install: '홈 화면에서 바로 열리고, 주소창 없이 앱처럼 써요', android: '홈 화면에서 바로 열리고, 주소창 없이 앱처럼 써요',
+        ios: '홈 화면에서 바로 열리고, 알림도 받을 수 있어요' }[mode];
+  return `<section class="card install-cta${inApp ? ' in-app' : ''}">
+    <span class="install-emoji" aria-hidden="true">${inApp ? '🧭' : '📲'}</span>
+    <span class="install-text"><b>${title}</b><span class="muted small">${sub}</span></span>
+    ${OPEN_BTN[mode] || INSTALL_BTN[mode] || ''}
+    ${inApp ? '' : '<button class="x-btn" data-action="install-hide" aria-label="닫기" title="다시 보지 않기">✕</button>'}
   </section>`;
 }
 function installCardBody() {
   if (isStandalone()) return '<p class="small muted">✅ 지금 앱으로 실행 중이에요. 이미 설치되어 있어요.</p>';
-  if (installPrompt) return '<p class="small muted">이 기기에 직관 노트를 앱으로 설치할 수 있어요.</p><button class="btn" data-action="install">앱 설치하기</button>';
-  if (needsChrome()) return '<p class="small muted">앱 설치는 <b>Chrome</b>에서 할 수 있어요.</p><button class="btn" data-action="open-ext">Chrome으로 열기</button>';
-  if (needsSafari()) return '<p class="small muted">아이폰은 <b>Safari</b>에서 설치할 수 있어요.</p><button class="btn" data-action="open-ext">Safari로 열기</button>';
-  if (isIOS()) return '<p class="small">Safari 아래쪽 공유 버튼 <b>⬆︎</b> → <b>홈 화면에 추가</b> → <b>추가</b></p>';
+  const mode = installMode();
+  if (mode === 'install') return `<p class="small muted">이 기기에 직관 노트를 앱으로 설치할 수 있어요.</p>${INSTALL_BTN.install}`;
+  if (mode === 'chrome') return `<p class="small muted">앱 설치는 <b>크롬</b>에서 할 수 있어요.</p>${OPEN_BTN.chrome}`;
+  if (mode === 'safari') return `<p class="small muted">아이폰은 <b>사파리</b>에서 홈 화면에 추가할 수 있어요.</p>${OPEN_BTN.safari}`;
+  if (mode === 'ios') return `<p class="small muted">사파리 공유 버튼 <b>⬆︎</b> → <b>홈 화면에 추가</b> → <b>추가</b></p>${INSTALL_BTN.ios}`;
+  if (mode === 'android') return `<p class="small muted">크롬 메뉴(⋮) → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b></p>${INSTALL_BTN.android}`;
   return `<p class="small muted">설치 버튼이 안 보이면:<br>
     · 이미 설치되어 있을 수 있어요. 홈 화면이나 앱 목록에서 <b>라이온즈 직관</b>을 찾아 보세요.<br>
     · 안드로이드 크롬: 메뉴(⋮) → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b> → <b>설치</b><br>
     · 윈도우 크롬·엣지: 주소창 오른쪽의 <b>설치</b> 아이콘</p>`;
+}
+// 설치 방법 안내 (아이폰 사파리는 버튼으로 바로 설치할 수 없어서 순서를 보여 준다)
+function installGuide(kind) {
+  document.querySelector('.guide-wrap')?.remove();
+  const steps = kind === 'ios'
+    ? [['⬆︎', '화면 아래(아이패드는 위)의 <b>공유</b> 버튼을 눌러요'], ['➕', '<b>홈 화면에 추가</b>를 눌러요<br><span class="muted">안 보이면 목록을 위로 올려 보세요</span>'], ['✅', '오른쪽 위 <b>추가</b>를 누르면 끝!']]
+    : [['⋮', '오른쪽 위 <b>메뉴(⋮)</b>를 눌러요'], ['📲', '<b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러요'], ['✅', '<b>설치</b>를 누르면 끝!']];
+  const el = document.createElement('div');
+  el.className = 'sheet-wrap guide-wrap';
+  el.innerHTML = `<div class="sheet guide-sheet" role="dialog" aria-label="설치 방법"><div class="grab"></div>
+    <div class="guide-head">${mImg('sd3', 'guide-m')}<h3 class="sheet-title">${kind === 'ios' ? '홈 화면에 추가하기' : '앱으로 설치하기'}</h3></div>
+    <ol class="guide">${steps.map(([i, s]) => `<li><span class="g-ic">${i}</span><span>${s}</span></li>`).join('')}</ol>
+    ${kind === 'android' ? '<p class="small muted">이미 설치했다면 홈 화면이나 앱 목록에서 <b>라이온즈 직관</b>을 찾아 열어 주세요.</p>' : '<p class="small muted">홈 화면에 생긴 <b>라이온즈 직관</b> 아이콘으로 열면 알림도 받을 수 있어요.</p>'}
+    <button class="btn" data-guide-close>알겠어요</button></div>`;
+  el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-guide-close]')) el.remove(); });
+  document.body.appendChild(el);
 }
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; render(); });
 window.addEventListener('appinstalled', () => { installPrompt = null; toast('설치 완료! 홈 화면에서 열어 보세요'); render(); });
@@ -336,7 +362,7 @@ function renderJoin() {
   S.joinColor ??= me ? me.color : [...Array(PALETTE).keys()].find(i => !used.includes(i)) ?? 0;
   const name = S.joinName ?? me?.name ?? '';
   const first = !members().length;
-  $('#view').innerHTML = `<div class="card">${first ? mPair() : ''}<h2>${me ? '이름·색 바꾸기' : first ? '반가워요! 이름을 정해 주세요' : '새로 참여하기'}</h2>
+  $('#view').innerHTML = (me ? '' : installBanner()) + `<div class="card">${first ? mPair() : ''}<h2>${me ? '이름·색 바꾸기' : first ? '반가워요! 이름을 정해 주세요' : '새로 참여하기'}</h2>
     ${first ? '<p class="small muted" style="margin-top:-4px">그룹에 처음 들어왔어요. 앱에서 쓸 내 이름과 색을 정하면 바로 시작해요.</p>' : ''}
     <div class="join-prev"><span class="av m${S.joinColor}">${esc([...name][0] || '?')}</span><b>${esc(name) || '&nbsp;'}</b></div>
     <span class="lbl2">이름 (앱에 보일 이름)</span>
@@ -420,7 +446,7 @@ async function changeCode() {
 }
 
 function renderWho() {
-  $('#view').innerHTML = `
+  $('#view').innerHTML = installBanner() + `
     <div class="card">
       ${mPair()}
       <h2>누가 사용하나요?</h2>
@@ -430,7 +456,7 @@ function renderWho() {
 }
 
 function renderLogin() {
-  $('#view').innerHTML = `
+  $('#view').innerHTML = installBanner() + `
     <div class="card">
       ${mascotOn() ? mPair() : '<img class="login-logo" src="icons/emblem.png" alt="삼성 라이온즈 엠블럼">'}
       <h2>로그인</h2>
@@ -1538,6 +1564,8 @@ document.addEventListener('click', async e => {
   if (!b) return;
   if (b.dataset.action === 'install') { installPrompt?.prompt(); installPrompt?.userChoice.finally(() => { installPrompt = null; render(); }); return; }
   if (b.dataset.action === 'open-ext') return openExternally();
+  if (b.dataset.action === 'guide-ios') return installGuide('ios');
+  if (b.dataset.action === 'guide-android') return installGuide('android');
   if (b.dataset.action === 'install-hide') { prefs.installHidden = true; savePrefs(); toast('설정 → 앱 설치에서 언제든 설치할 수 있어요'); return render(); }
   if (b.dataset.tab) { if (b.dataset.tab === 'schedule') S.month = null; S.tab = b.dataset.tab; localStorage.setItem('lions2027:tab', S.tab); window.scrollTo(0, 0); return render(); }
   if (b.id === 'meBtn') { S.me = null; return render(); }

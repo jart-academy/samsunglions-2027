@@ -784,3 +784,16 @@ button.nitem { width: 100%; background: none; border: 0; border-bottom: 1px soli
 .hero.hg .live-btn { grid-column: 1 / -1; }
 .hero-tvl { margin-top: 3px !important; }
 .hero-tvl b { color: var(--gold-hi); font-weight: 800; }
+
+/* 카카오톡 등 앱 안 브라우저: 크롬/사파리로 열기 안내를 눈에 띄게 */
+.install-cta.in-app { border: 2px solid var(--bur-hi); background: linear-gradient(180deg, rgba(64,125,205,.12), rgba(64,125,205,.03)), var(--card); grid-template-areas: "e t t" "b b b"; }
+/* 설치 방법 안내 */
+.guide-wrap { z-index: 60; }
+.guide-head { display: flex; align-items: center; gap: 10px; margin: 4px 0 6px; }
+.guide-head .guide-m { height: 64px; width: auto; flex: none; }
+.guide { list-style: none; margin: 8px 0 12px; padding: 0; display: grid; gap: 10px; }
+.guide li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: var(--info); font-size: 15px; line-height: 1.4; }
+.guide .g-ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--bur); color: #fff; font-size: 18px; font-weight: 900; }
+/* 다크 모드: 남색 배경에 파란 유니폼이 묻히지 않게 마스코트 테두리에 옅은 흰 빛 */
+html[data-theme="dark"] .mascot, html[data-theme="dark"] .header-m, html[data-theme="dark"] .hero.fam .fam-m {
+  filter: drop-shadow(0 0 1.5px rgba(255,255,255,.6)) drop-shadow(0 0 6px rgba(180,210,237,.25)) drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
