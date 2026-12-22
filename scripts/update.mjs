@@ -456,11 +456,38 @@ async function sendPush() {
   console.log(`push: 알림 ${msgs.length}건 · ${n}번 보냄`);
 }
 
-/* ---------------- 소식: 언론 기사(네이버 스포츠, 제목·링크만) ----------------
-   구단 소식(삼성 라이온즈 공식 홈페이지)은 아직 넣지 않았어요. 사이트 구조를 확인한 뒤
-   clubNews() 가 [{ id, t, d: 'YYYY-MM-DD', sum, url }] 목록을 돌려주게 만들면 앱에 '구단 소식' 탭이 생겨요. */
+/* ---------------- 소식: 언론 기사(네이버 스포츠, 제목·링크만) + 구단 소식(삼성 라이온즈 공식 홈페이지) ---------------- */
+const LIONS = 'https://www.samsunglions.com';
 const unesc = t => String(t ?? '').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-async function clubNews() { return []; }
+// 구단 소식 목록(라이온즈 소식) → 새 글만 본문 페이지에서 요약·대표 사진을 가져온다
+async function clubNews(prev) {
+  const get = async url => {
+    for (let k = 0; k < 3; k++) {
+      if (k) await new Promise(r => setTimeout(r, 2000));
+      const html = await fetch(url, { headers: UA, signal: AbortSignal.timeout(15000) }).then(r => r.ok ? r.text() : '').catch(() => '');
+      if (html) return html;
+    }
+    return '';
+  };
+  const html = await get(`${LIONS}/intro/intro02.asp`);
+  if (!html.includes('act=view')) throw new Error('구단 소식 목록을 읽지 못함');
+  const out = new Map();
+  for (const m of html.matchAll(/<tr( class="admin")?>\s*<td class="num"[^>]*>[\s\S]*?<\/td>\s*<td class="tit"><a href="\/intro\/intro02\.asp\?act=view&idx=(\d+)[^"]*">([\s\S]*?)<\/a>[\s\S]*?<td class="dat">(\d{4}-\d{2}-\d{2})<\/td>/g)) {
+    const [, admin, idx, t, d] = m;
+    if (!out.has(idx)) out.set(idx, { id: 'c' + idx, t: unesc(t), d, sum: '', url: `${LIONS}/intro/intro02.asp?act=view&idx=${idx}`, ...(admin ? { notice: 1 } : {}) });
+  }
+  const old = new Map((prev || []).map(x => [x.id, x]));
+  const list = [...out.values()].sort((a, b) => b.d.localeCompare(a.d) || b.id.localeCompare(a.id)).slice(0, 30);
+  for (const x of list) {
+    const o = old.get(x.id);
+    if (o && 'img' in o) { x.sum = o.sum; x.img = o.img; continue; }
+    const v = await get(x.url);
+    const con = v.match(/<div class="con" id="con">([\s\S]*?)<div class="mButton/)?.[1] || '';
+    x.sum = unesc(con.replace(/<br\s*\/?>/gi, ' ')).slice(0, 160);
+    x.img = con.match(/<img[^>]+src="(https?:\/\/[^"]+)"/)?.[1] || '';
+  }
+  return list;
+}
 const rssTag = (s, t) => s.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`))?.[1]?.replace(/^<!\[CDATA\[|\]\]>$/g, '') ?? '';
 const kstStamp = d => { const k = new Date(d.getTime() + 9 * 3600e3).toISOString(); return `${k.slice(0, 4)}.${k.slice(5, 7)}.${k.slice(8, 10)} ${k.slice(11, 16)}`; };
 // 언론 기사 1순위: 네이버 검색 API (GitHub 비밀값 NAVER_CLIENT_ID·NAVER_CLIENT_SECRET 이 있을 때)
@@ -585,10 +612,10 @@ async function mediaNews(prev) {
 }
 async function updateNews() {
   const prev = JSON.parse(await readFile(out('news.json'), 'utf8').catch(() => '{}'));
-  const [club, media] = await Promise.all([clubNews().catch(e => { console.log('news: 구단 소식 실패', e.message); return []; }),
+  const [club, media] = await Promise.all([clubNews(prev.club).catch(e => { console.log('news: 구단 소식 실패', e.message); return []; }),
     mediaNews(prev.media).catch(e => { console.log('news: 기사 실패', e.message); return []; })]);
   if (!club.length && !media.length) throw new Error('소식이 비어 있음');
-  const data = { updatedAt: nowIso(), club, media: media.length ? media : prev.media || [] };
+  const data = { updatedAt: nowIso(), club: club.length ? club : prev.club || [], media: media.length ? media : prev.media || [] };
   await save('news.json', data, ['club', 'media']);
   console.log(`news: 기사 ${media.length}개${club.length ? `, 구단 소식 ${club.length}개` : ''}`);
 }

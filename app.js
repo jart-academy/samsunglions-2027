@@ -42,15 +42,14 @@ const daysUntil = d => Math.round((new Date(d + 'T00:00:00') - new Date(todayStr
 
 /* ---------------- 앱 설치 ---------------- */
 let installPrompt = null;
-// 마스코트 이미지: 구단 공식 배포 이미지를 icons/mascot/ 에 넣고(README 참고) true 로 바꾸면 설정에서 켤 수 있어요.
-// 지금은 이미지가 없어서 기본 '숨김'이에요.
-const MASCOT_FILES = false;
+// 마스코트 이미지(블레오 패밀리, 구단 공식 배포 이미지)가 icons/mascot/ 에 있어요. false 로 바꾸면 마스코트 기능이 통째로 꺼져요.
+const MASCOT_FILES = true;
 const prefs = JSON.parse(localStorage.getItem('lions2027:prefs') || '{}');
 const savePrefs = () => localStorage.setItem('lions2027:prefs', JSON.stringify(prefs));
 function applyTheme() {
   const t = prefs.theme === 'dark' ? 'dark' : 'light';
   document.documentElement.dataset.theme = t;
-  document.documentElement.dataset.mascot = MASCOT_FILES && prefs.mascot === true ? 'on' : 'off';
+  document.documentElement.dataset.mascot = MASCOT_FILES && prefs.mascot !== false ? 'on' : 'off';
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', t === 'dark' ? '#0f2f58' : '#1b4781');
 }
 applyTheme();
@@ -174,7 +173,7 @@ function render() {
   checkCelebrate();
 }
 
-// ── 승리 축하(마스코트) / 패배 위로(마스코트): 어제·오늘 경기는 기기마다 한 번 자동으로 ──
+// ── 승리 축하(블레오) / 패배 위로(핑크레오): 어제·오늘 경기는 기기마다 한 번 자동으로 ──
 function checkCelebrate() {
   if (!mascotOn() || !S.autoLoaded || document.querySelector('.party') || !S.me) return;
   const t = todayStr(), y = new Date(Date.now() + 9 * 3600e3 - 864e5).toISOString().slice(0, 10);
@@ -196,11 +195,11 @@ function cheer(g) {
   el.innerHTML = `<div class="confetti" aria-hidden="true">${bits}</div>
     <div class="party-card">
       <div class="burst" aria-hidden="true"></div>
-      <div class="cheer-m"><img class="party-m" src="icons/mascot/tuk.webp" alt="마스코트"><span class="flag" aria-hidden="true">LIONS</span></div>
+      <div class="cheer-m"><img class="party-m" src="icons/mascot/tuk.webp" alt="블레오"><span class="flag" aria-hidden="true">LIONS</span></div>
       <div class="party-win">직관 가는 날!</div>
       <div class="party-score num"><span>${g.home ? 'vs' : '@'} ${esc(g.opp)}${g.time ? ' · ' + esc(g.time) : ''}${g.venue ? ' · ' + esc(g.venue) : ''}</span></div>
       <p>${others.length ? `${esc(nameOf(S.me))}·${esc(others.join('·'))} 함께 가요!` : `${esc(nameOf(S.me))}님, 오늘 응원 부탁해요!`}</p>
-      <p class="sub">마스코트: 목 터져라 같이 응원해요! 📣</p>
+      <p class="sub">블레오: 목 터져라 같이 응원해요! 📣</p>
       <small>눌러서 닫기</small>
     </div>`;
   el.onclick = () => { el.classList.add('bye'); setTimeout(() => el.remove(), 300); };
@@ -223,16 +222,16 @@ function celebrate(g) {
     ? Array.from({ length: draw ? 24 : 46 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${colors[i % 5]};animation-delay:${(i % 12) * 0.09}s;animation-duration:${2.2 + (i % 7) * 0.25}s;--r:${(i % 2 ? 1 : -1) * (180 + i * 17)}deg;--x:${((i * 53) % 80) - 40}px"></i>`).join('')
     : Array.from({ length: 16 }, (_, i) => `<b style="left:${(i * 41 + 7) % 96}%;animation-delay:${(i % 8) * 0.45}s;animation-duration:${4 + (i % 5) * 0.6}s;font-size:${14 + (i % 4) * 5}px;--x:${((i * 29) % 40) - 20}px">${i % 3 ? '♥' : '✦'}</b>`).join('');
   const el = document.createElement('div');
-  el.className = 'party' + (rain ? ' rain' : win ? '' : draw ? ' draw' : ' lose'); el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', rain ? '우천취소' : win ? '삼성 승리 축하' : draw ? '무승부' : '마스코트의 위로');
+  el.className = 'party' + (rain ? ' rain' : win ? '' : draw ? ' draw' : ' lose'); el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', rain ? '우천취소' : win ? '삼성 승리 축하' : draw ? '무승부' : '핑크레오의 위로');
   el.innerHTML = `<div class="confetti" aria-hidden="true">${bits}</div>
     <div class="party-card">
       <div class="burst" aria-hidden="true"></div>
-      ${rain ? umbDong('party-m') : draw ? `<div class="duo"><img class="party-m tuk" src="icons/mascot/sd1.webp" alt="마스코트"><img class="party-m dong" src="icons/mascot/sd2.webp" alt="마스코트"></div>`
-        : `<img class="party-m" src="icons/mascot/${win ? 'a2' : 'sd4'}.webp" alt="${win ? '마스코트' : '마스코트'}">`}
+      ${rain ? umbDong('party-m') : draw ? `<div class="duo"><img class="party-m tuk" src="icons/mascot/sd1.webp" alt="라온"><img class="party-m dong" src="icons/mascot/sd2.webp" alt="핑크레오"></div>`
+        : `<img class="party-m" src="icons/mascot/${win ? 'a2' : 'sd4'}.webp" alt="${win ? '블레오' : '핑크레오'}">`}
       <div class="party-win">${rain ? '우천취소' : win ? 'WIN!' : draw ? 'DRAW' : '괜찮아요!'}</div>
       <div class="party-score num">${rain ? `<span>${esc(g.opp)}전 · ${esc(g.auto?.reason || '우천')}</span>` : `${g.our != null ? `${g.our} : ${g.their}` : ''} <span>${esc(g.opp)}전</span>`}</div>
       <p>${esc(msg)}</p>
-      ${win ? '' : `<p class="sub">${rain ? '마스코트: 비 그치면 다시 만나요! ☂' : draw ? '마스코트: 비긴 만큼 다음엔 꼭 이겨요!' : '마스코트가 꼭 안아줄게요. 다음엔 이길 거예요!'}</p>`}
+      ${win ? '' : `<p class="sub">${rain ? '핑크레오: 비 그치면 다시 만나요! ☂' : draw ? '라온·핑크레오: 비긴 만큼 다음엔 꼭 이겨요!' : '핑크레오가 꼭 안아줄게요. 다음엔 이길 거예요!'}</p>`}
       <small>눌러서 닫기</small>
     </div>`;
   el.onclick = () => { el.classList.add('bye'); setTimeout(() => el.remove(), 300); };
@@ -303,10 +302,10 @@ const dotsOf = list => list.map(a => `<i class="dot ${mc(a)}"></i>`).join('');
 /* ---------------- 처음: 사용자 선택 ---------------- */
 const whoGrid = () => `<div class="who">${members().map(x => `<button data-me="${esc(x.id)}" class="${S.me === x.id ? 'on' : ''}">${av(x.id)}${esc(x.name)}</button>`).join('')}<button class="new" data-join="new"><span class="av">+</span>새로 참여</button></div>`;
 // 새로 참여하기 / 이름·색 수정 (S.joining = 'new' 또는 사람 id)
-// ── 마스코트 (구단 공식 배포 이미지, 기본 숨김) ──
-const MASCOT = { tuk: '마스코트', dong: '마스코트' };
+// ── 마스코트 (블레오 패밀리: 블레오·핑크레오·라온·레니, 구단 공식 배포 이미지) ──
+const MASCOT = { tuk: '블레오', dong: '핑크레오' };
 const POSES = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'sd1', 'sd2', 'sd3', 'sd4'];
-const mascotOn = () => MASCOT_FILES && prefs.mascot === true;
+const mascotOn = () => MASCOT_FILES && prefs.mascot !== false;
 const mImg = (k, cls = '', alt = '') => mascotOn() ? `<img class="mascot ${cls}" src="icons/mascot/${k}.webp" alt="${alt}" aria-hidden="${alt ? 'false' : 'true'}" loading="lazy" decoding="async">` : '';
 // 홈 카드에는 카드 안에 쏙 들어가는 포즈만 (옆으로 넓은 a4·a5·a6 제외)
 const HERO_POSES = ['a1', 'a2', 'a3', 'a7', 'a8', 'sd1', 'sd2', 'sd3', 'sd4'];
@@ -319,7 +318,7 @@ const OPEN_POSE = (() => {
   return k;
 })();
 const dayPose = () => OPEN_POSE;
-const mPair = () => mascotOn() ? `<div class="mpair">${mImg('tuk', '', '마스코트')}${mImg('dong', '', '마스코트')}</div>` : '';
+const mPair = () => mascotOn() ? `<div class="mpair">${mImg('tuk', '', '블레오')}${mImg('dong', '', '핑크레오')}</div>` : '';
 const mEmpty = (pose = 'sd3') => mascotOn() ? `<img class="mascot empty-m" src="icons/mascot/${pose}.webp" alt="" aria-hidden="true" loading="lazy"><br>` : '';
 const UMBRELLA = `<svg class="umb" viewBox="0 -58 100 192.8" aria-hidden="true"><g transform="translate(90 74) rotate(-20)"><g class="umb-top" transform="translate(0 -84)">
   <path d="M0 -6 V86" stroke="#081f3c" stroke-width="5" stroke-linecap="round"/><path d="M0 -6 V86" stroke="#5f90bb" stroke-width="2.6" stroke-linecap="round"/>
@@ -327,9 +326,9 @@ const UMBRELLA = `<svg class="umb" viewBox="0 -58 100 192.8" aria-hidden="true">
   <path d="M0 -46 C-10 -36 -17 -18 -18 0 C-12 -5 -6 -5 0 0 C6 -5 12 -5 18 0 C17 -18 10 -36 0 -46 Z" fill="#f5f9fe" stroke="#081f3c" stroke-width="2" stroke-linejoin="round"/>
   <path d="M0 -46 C-28 -46 -52 -30 -54 0 C-48 -5 -41 -5 -36 0 C-35 -20 -22 -38 0 -46Z" fill="#407dcd" opacity=".6"/>
   <circle cx="0" cy="-48" r="3.2" fill="#b4d2ed" stroke="#081f3c" stroke-width="1.8"/></g></g></svg>`;
-// 우산 쓴 마스코트 (우산은 직접 그린 SVG, 마스코트 오른손에 맞춤)
-const umbDong = (cls = '') => `<span class="umb-dong ${cls}">${UMBRELLA}<img src="icons/mascot/sd2.webp" alt="우산 쓴 마스코트"></span>`;
-const RES_LINE = { W: ['a2', '마스코트', '이겼다! 오늘도 라이온즈 최고! (눌러서 축하 다시 보기)'], L: ['sd4', '마스코트', '괜찮아요, 다음 경기에서 이겨요! (눌러서 위로받기)'], D: ['sd1', '마스코트', '끝까지 팽팽했던 승부! (눌러서 다시 보기)'] };
+// 우산 쓴 핑크레오 (우산은 직접 그린 SVG)
+const umbDong = (cls = '') => `<span class="umb-dong ${cls}">${UMBRELLA}<img src="icons/mascot/sd2.webp" alt="우산 쓴 핑크레오"></span>`;
+const RES_LINE = { W: ['a2', '블레오', '이겼다! 오늘도 라이온즈 최고! (눌러서 축하 다시 보기)'], L: ['sd4', '핑크레오', '괜찮아요, 다음 경기에서 이겨요! (눌러서 위로받기)'], D: ['sd1', '라온·핑크레오', '끝까지 팽팽했던 승부! (눌러서 다시 보기)'] };
 
 function renderJoin() {
   const id = S.joining, me = id !== 'new' ? members().find(x => x.id === id) : null;
@@ -796,7 +795,7 @@ function renderSheet() {
       : g.src === 'manual' ? '<span class="tag manual">직접 입력</span>'
       : g.status === 'canceled' ? `<span class="tag">${g.auto ? 'KBO 발표 · ' : ''}${esc(g.auto?.reason || '우천취소')}</span>`
       : '<span class="small muted">아직 자동 결과가 없어요</span>'}</div>
-    ${g.status === 'canceled' && mascotOn() ? `<div class="m-say rain" data-party="${esc(g.key)}" role="button" title="다시 보기">${umbDong('mini')}<p><b>마스코트</b>비 그치면 다시 만나요! (눌러서 다시 보기)</p></div>` : ''}
+    ${g.status === 'canceled' && mascotOn() ? `<div class="m-say rain" data-party="${esc(g.key)}" role="button" title="다시 보기">${umbDong('mini')}<p><b>핑크레오</b>비 그치면 다시 만나요! (눌러서 다시 보기)</p></div>` : ''}
     ${g.result && mascotOn() ? `<div class="m-say res-${g.result}"${['W', 'L', 'D'].includes(g.result) ? ` data-party="${esc(g.key)}" role="button" title="${g.result === 'W' ? '다시 축하하기' : g.result === 'D' ? '다시 보기' : '위로받기'}"` : ''}>${g.result === 'D' ? `<span class="m-duo">${mImg('sd1')}${mImg('sd2')}</span>` : mImg(RES_LINE[g.result][0])}<p><b>${RES_LINE[g.result][1]}</b>${RES_LINE[g.result][2]}</p></div>` : ''}` : '';
 
   const famLbl = upcoming ? '함께 가는 멤버' : '직관한 멤버';
@@ -968,9 +967,9 @@ function renderStats() {
   // 맨 위 한마디: 가족 직관 성적에 맞춰 마스코트
   const yet = S.games.filter(g => g.attend.length && !g.result && g.status !== 'canceled').length;
   const [tp, tw, tt] = !famR.n
-    ? ['sd3', '마스코트', yet ? `직관 예정 ${yet}경기! 첫 승리 같이 봐요` : '일정에서 경기를 눌러 첫 직관을 체크해요!']
-    : famR.pct >= (team.pct ?? .5) ? ['a2', '마스코트', `우리 직관 ${famR.n}경기 ${wl(famR)}! 우리가 가면 이겨요`]
-    : ['sd4', '마스코트', `우리 직관 ${famR.n}경기 ${wl(famR)}. 다음 직관엔 꼭 이겨요!`];
+    ? ['sd3', '레니', yet ? `직관 예정 ${yet}경기! 첫 승리 같이 봐요` : '일정에서 경기를 눌러 첫 직관을 체크해요!']
+    : famR.pct >= (team.pct ?? .5) ? ['a2', '블레오', `우리 직관 ${famR.n}경기 ${wl(famR)}! 우리가 가면 이겨요`]
+    : ['sd4', '핑크레오', `우리 직관 ${famR.n}경기 ${wl(famR)}. 다음 직관엔 꼭 이겨요!`];
   const talk = mascotOn() ? `<div class="m-say stat-say">${mImg(tp)}<p><b>${tw}</b>${esc(tt)}</p></div>` : '';
   return $('#view').innerHTML = `
     ${talk}
@@ -1421,7 +1420,7 @@ function renderSettings() {
         <button data-theme-set="light" class="${prefs.theme !== 'dark' ? 'on' : ''}">☀︎ 라이트 (화이트 블루)</button>
         <button data-theme-set="dark" class="${prefs.theme === 'dark' ? 'on' : ''}">☾ 다크 (네이비 블루)</button>
       </div>
-      ${MASCOT_FILES ? `<div class="lbl2" style="margin-top:14px">마스코트</div>
+      ${MASCOT_FILES ? `<div class="lbl2" style="margin-top:14px">마스코트 (블레오 패밀리)</div>
       <div class="seg">
         <button data-mascot="on" class="${mascotOn() ? 'on' : ''}">보이기</button>
         <button data-mascot="off" class="${mascotOn() ? '' : 'on'}">숨기기</button>

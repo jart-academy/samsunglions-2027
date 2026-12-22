@@ -1,11 +1,12 @@
 // 오프라인에서도 열리도록 앱 파일을 저장해 둡니다.
 // 파일을 고친 뒤 배포할 때는 VERSION 숫자를 올려 주세요.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `lions2027-${VERSION}`;
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './games.js', './recap.js', './schedule.js', './store.js', './config.js',
   './manifest.webmanifest', './icons/favicon-64.png', './icons/emblem.png', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
   ...['kia', 'lg', 'doosan', 'ssg', 'nc', 'lotte', 'hanwha', 'kt'].map(t => `./icons/teams/${t}.svg`), './icons/teams/kiwoom.png',
+  ...['tuk', 'dong', 'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'sd1', 'sd2', 'sd3', 'sd4'].map(k => `./icons/mascot/${k}.webp`),
 ];
 
 self.addEventListener('install', e => {

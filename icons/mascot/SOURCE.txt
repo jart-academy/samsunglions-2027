@@ -1,0 +1,9 @@
+블레오 패밀리(블레오·핑크레오·라온·레니) 이미지: 삼성 라이온즈 공식 홈페이지 '엠블럼 캐릭터 → 캐릭터' 페이지의
+배포 파일(bleo_fam_jpg.zip)에서 흰 배경을 지워 만든 것입니다.
+저작권은 삼성 라이온즈에 있으며, 가족 개인용 앱 꾸미기에만 사용합니다.
+
+파일 → 원본
+tuk  = SL_BLEO_01   dong = SL_PINKLEO_lh_01
+a1 = SL_BLEO_05  a2 = SL_BLEO_04  a3 = SL_LAON_01  a4 = SL_BLEO_03  a5 = SL_BLEO_02
+a6 = SL_LAON_03  a7 = SL_LENNY_01  a8 = SL_PINKLEO_lh_03
+sd1 = SL_LAON_02  sd2 = SL_PINKLEO_sh_03  sd3 = SL_LENNY_02  sd4 = SL_PINKLEO_sh_01

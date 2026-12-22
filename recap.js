@@ -72,7 +72,7 @@ export async function drawRecap(d) {
   const cv = document.createElement('canvas'); cv.width = W * SC; cv.height = H * SC;
   const c = cv.getContext('2d'); c.scale(SC, SC);
   const good = d.famR.pct == null || d.famR.pct >= .5;
-  // 마스코트 이미지는 d.mascot 이 true 일 때만 (기본은 숨김, 이미지 없음)
+  // 마스코트 이미지는 d.mascot 이 true 일 때만 (설정에서 숨기면 빠짐)
   const [emb, m1, m2] = await Promise.all([img('icons/emblem.png'),
     d.mascot ? img(`icons/mascot/${d.month ? (good ? 'tuk' : 'sd4') : (good ? 'a2' : 'sd4')}.webp`) : null,
     d.mascot && !d.month ? img(`icons/mascot/${good ? 'sd2' : 'sd1'}.webp`) : null]);
