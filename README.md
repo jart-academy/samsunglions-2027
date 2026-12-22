@@ -27,7 +27,7 @@ GitHub 저장소 → **Settings → Pages → Build and deployment → Source** 
 `sw.js`의 `VERSION` 값을 올려야 설치된 앱이 새 파일을 받아요.
 
 ## Firebase 연결 (가족이 같은 기록 보기)
-지금은 `config.js` 의 `FIREBASE_CONFIG` 가 `null` 이라 **기록이 각 기기에만 저장**돼요(로컬 저장 모드).
+지금은 `config.js` 가 `samsunglions-2027` Firebase 프로젝트에 연결돼 있어요. (`FIREBASE_CONFIG` 를 `null` 로 두면 기록이 각 기기에만 저장되는 로컬 저장 모드가 돼요.)
 가족이 같은 기록을 보려면 **새 Firebase 프로젝트**를 만들어 연결하세요. (다른 앱의 Firebase 프로젝트를 같이 쓰지 마세요.)
 
 1. https://console.firebase.google.com → **프로젝트 추가** (예: `samsunglions-2027`, Google 애널리틱스는 꺼도 됨)
