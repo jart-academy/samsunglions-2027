@@ -27,13 +27,29 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # 화면만 고친 push 는 저장소에 있는 최신 data/ 로 바로 배포한다.
+      # 예약·수동 실행, scripts/ 나 워크플로를 고친 push, 비교에 실패한 경우는 데이터를 새로 받는다.
+      - name: 데이터를 새로 받을지 결정
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          fetch=true
+          if [ "$EVENT" = push ] && git fetch -q --depth=1 origin "$BEFORE" && changed=$(git diff --name-only "$BEFORE" HEAD); then
+            grep -qE '^(scripts/|\.github/workflows/)' <<<"$changed" || fetch=false
+          fi
+          echo "fetch=$fetch" | tee -a "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
+        if: steps.plan.outputs.fetch == 'true'
         with:
           node-version: 22
       - name: 알림 도구 설치
+        if: steps.plan.outputs.fetch == 'true'
         run: npm install --no-save --no-audit --no-fund web-push@3
         continue-on-error: true
       - name: KBO 데이터 가져오기 · 알림 보내기
+        if: steps.plan.outputs.fetch == 'true'
         run: node scripts/update.mjs
         continue-on-error: true
         env:
