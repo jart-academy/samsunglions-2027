@@ -227,14 +227,15 @@ async function updatePlayers() {
   const first = await new AspPage('/Record/Player/HitterBasic/Basic1.aspx').open();
   const seasons = first.options('ddlSeason').map(Number).filter(Boolean);
   const season = seasons.includes(SEASON) ? SEASON : Math.max(...seasons.filter(y => y <= SEASON));
-  const [h1, h2, run, p1, p2, ros] = [
-    await recordTable('/Record/Player/HitterBasic/Basic1.aspx', season),
-    await recordTable('/Record/Player/HitterBasic/Basic2.aspx', season),
-    await recordTable('/Record/Player/Runner/Basic.aspx', season),
-    await recordTable('/Record/Player/PitcherBasic/Basic1.aspx', season),
-    await recordTable('/Record/Player/PitcherBasic/Basic2.aspx', season).catch(() => []),
-    await roster(),
-  ];
+  // 페이지마다 쿠키·폼 상태가 따로라 동시에 받아도 섞이지 않는다
+  const [h1, h2, run, p1, p2, ros] = await Promise.all([
+    recordTable('/Record/Player/HitterBasic/Basic1.aspx', season),
+    recordTable('/Record/Player/HitterBasic/Basic2.aspx', season),
+    recordTable('/Record/Player/Runner/Basic.aspx', season),
+    recordTable('/Record/Player/PitcherBasic/Basic1.aspx', season),
+    recordTable('/Record/Player/PitcherBasic/Basic2.aspx', season).catch(() => []),
+    roster(),
+  ]);
   const byId = rows => new Map(rows.map(r => [r.id, r]));
   const B2 = byId(h2), RUN = byId(run), P2 = byId(p2), NO = new Map(ros.map(r => [r.id, r['등번호'] || '']));
   // 투수가 대주자·수비로만 나온 경우(타석 0)는 타자 목록에서 뺀다
@@ -623,14 +624,17 @@ async function updateNews() {
 // 실행할 때마다 data/status.json 에 작업별 성공·실패를 남긴다.
 // 앱은 이걸 보고 업데이트가 멈췄는지 알려 주고, 매일 커밋이 생겨 GitHub 예약 실행도 꺼지지 않는다.
 let failed = 0;
-const jobs = [['results', updateResults], ['standings', updateStandings], ['players', updatePlayers], ['box', updateBoxScores], ['news', updateNews], ['push', sendPush]];
+const jobs = { results: updateResults, standings: updateStandings, players: updatePlayers, box: updateBoxScores, news: updateNews, push: sendPush };
 const status = JSON.parse(await readFile(out('status.json'), 'utf8').catch(() => '{}'));
 status.jobs ||= {};
-for (const [name, job] of jobs) {
+async function run(name) {
   const j = status.jobs[name] ||= {};
-  try { await job(); j.ok = true; j.lastOk = nowIso(); delete j.error; }
+  try { await jobs[name](); j.ok = true; j.lastOk = nowIso(); delete j.error; }
   catch (e) { failed++; j.ok = false; j.error = String(e.message).slice(0, 200); console.error(name, 'failed:', e.message); }
 }
+// 서로 독립인 작업은 동시에. 박스스코어는 results.json 을, 알림은 모든 데이터를 읽으므로 그 뒤에 실행한다.
+await Promise.all([run('results').then(() => run('box')), run('standings'), run('players'), run('news')]);
+await run('push');
 status.checkedAt = nowIso();
 await writeFile(out('status.json'), JSON.stringify(status, null, 1) + '\n');
-process.exit(failed === jobs.length ? 1 : 0);
+process.exit(failed === Object.keys(jobs).length ? 1 : 0);
