@@ -1,0 +1,27 @@
+name: CI bench (temporary)
+on:
+  push:
+    branches: [ci/bench-temp]
+permissions:
+  contents: read
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: old vs new (no secrets, no commit, no deploy)
+        run: |
+          norm() { node -e 'const f=require("fs");for(const n of ["results","standings","players","news"]){const d=JSON.parse(f.readFileSync("data/"+n+".json"));delete d.updatedAt;f.writeFileSync(process.argv[1]+"-"+n+".json",JSON.stringify(d))}' "$1"; }
+          for i in 1 2 3; do for v in old new; do
+            git checkout -q -- data; s=$(date +%s%3N)
+            node scripts/update-$v.mjs > /tmp/$v$i.log 2>&1; rc=$?
+            echo "BENCH $v $i $(( $(date +%s%3N)-s )) rc=$rc"; norm /tmp/$v$i
+            grep -iE 'failed|실패|오류' /tmp/$v$i.log || true
+            sleep 5
+          done
+          for n in results standings players news; do cmp -s /tmp/old$i-$n.json /tmp/new$i-$n.json && echo "SAME $i $n" || echo "DIFF $i $n"; done
+          done
