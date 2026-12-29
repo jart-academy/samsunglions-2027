@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-29T01:08:24.612Z",
+ "updatedAt": "2026-12-29T05:54:07.015Z",
  "club": [
   {
    "id": "c1017391",
@@ -111,148 +111,70 @@
  ],
  "media": [
   {
-   "id": "g1U0g2Q0tnZmcxbjIweEg0RmVKTExud21FUGtYUQ",
-   "t": "18홈런 유격수가 310억을 받는 시대… 삼성에는 이미 17홈런을 때린 23세 유격수가 있다",
-   "src": "파이낸셜뉴스",
-   "at": "2026.12.29 09:00",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE84a2g2QWItdzQ5VDhZNGs0SzFMOXBiQnFlVmozcjdURlY2OEtuaEZ3WWNmbHUtcDB0Skk3R1g1U0g2Q0tnZmcxbjIweEg0RmVKTExud21FUGtYUQ?oc=5",
-   "nv": "https://m.sports.naver.com/kbaseball/article/014/0005625772"
-  },
-  {
-   "id": "kWFRLc05qcjd3dkRXSFFsRHNtQnpzekxVaEFIMnc",
+   "id": "b'10승투수없이우승'삼성,내년엔선발야구로승부",
    "t": "'10승 투수 없이 우승' 삼성, 내년엔 선발야구로 승부",
    "src": "SBS 뉴스",
-   "at": "2026.12.29 08:12",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB4VGwzX18wc2RmNlFNRHduOXY2VW1hcGMwdUEzM0NtdlplTjJBZ29Hd3VUeURUV182WDlqLURKUVQ5YVdveGJsSmdvRXlkWFRLc05qcjd3dkRXSFFsRHNtQnpzekxVaEFIMnc?oc=5",
+   "at": "2026.12.28 19:12",
+   "sum": "원태인과 유정근 삼성 라이온즈 대표가 기념 촬영하고 있다. 올해 정규시즌 10승 투수 한 명 없이도 12년 만에 한국시리즈 정상에 오른 프로야구 삼성이 내년에는 탄탄한 선발진을 앞세워 2년 연속 우승에 도전합니다.",
+   "img": "https://img.sbs.co.kr/newimg/news/20261229/202254342_1280.jpg",
+   "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008913707",
+   "rich": 1,
    "nv": "https://m.sports.naver.com/kbaseball/article/055/0001413817"
   },
   {
-   "id": "xbEhuem9PT0JKUkJkU1FkTEsycncyOVpjYnRkbnk",
+   "id": "b10승투수없이우승한삼성,내년엔최강'선발야구'",
    "t": "10승 투수 없이 우승한 삼성, 내년엔 최강 '선발야구' 시동",
    "src": "연합뉴스",
-   "at": "2026.12.29 08:00",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9FcVBnOWNVS0diOFBqUkhXOGhKR1llNzdQb3J5TWJYVUxjdmJBb09Zc0xDWmp4b29pYlJ3WUZ0YU9OVTdNVXk1djU4LVpGekFfQW42dGtXOUhrMVnSAWBBVV95cUxQYWVMRDZaT0k4SGhfdFBOb0NHRXVobjZhN3pKSVJrOTJoVTZqQ1RlNnl6MWdFRlBmclZLQ0h1dHJWM1QxbEhuem9PT0JKUkJkU1FkTEsycncyOVpjYnRkbnk?oc=5",
+   "at": "2026.12.28 19:01",
+   "sum": "(서울=연합뉴스) 이대호 기자 = 올해 정규시즌 10승 투수 한 명 없이도 12년 만에 한국시리즈 정상에 오른 프로야구 삼성 라이온즈의 2027시즌 팀 컬러는 '선발야구'다. 2026시즌 삼성 선발진은 우여곡절의 연속이었다. 외국인 투수 맷 매닝이 부상으로 단 한 경기도 던지지 못하고 팀을 떠났고, 토종 에이스 원태인과 아리엘 후라도, 최원태까지 크고 작은 ...",
+   "img": "https://img2.yna.co.kr/photo/yna/YH/2026/12/06/PYH2026120601780000700_P4.jpg",
+   "url": "https://www.yna.co.kr/view/AKR20261228134700007",
+   "rich": 1,
    "nv": "https://m.sports.naver.com/kbaseball/article/001/0016524560"
   },
   {
-   "id": "ZCbUhraXRIWThySEpSWjNGSk5XVjI3MmkyMnhtQQ",
-   "t": "KIA와 2번째 결별, '27억 잭팟' 베테랑 뒤따를 수 있을까…아직은 긁어볼 만한데",
-   "src": "스포츠조선",
-   "at": "2026.12.29 05:22",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5oVkhydDltdlBmTGN0UnU3SWdWUzBKRXRXYzhJVE1aR1cxOUdPVzNJa1k3VzNFZGNvMGxyYld5OHV3QzFkcERhSERvYWpuZGgxbnBveTZNQzhnVFJFZ2FtMGZCbUhraXRIWThySEpSWjNGSk5XVjI3MmkyMnhtQQ?oc=5",
-   "nv": "https://m.sports.naver.com/kbaseball/article/076/0004479131"
+   "id": "b'우승'으로마친삼성라이온즈…2년연속정상도전나",
+   "t": "'우승'으로 마친 삼성라이온즈… 2년 연속 정상 도전 나선다",
+   "src": "대구MBC on MSN",
+   "at": "2026.12.28 12:30",
+   "sum": "◀앵커▶2026년 한해도 얼마 남지 않았습니다.팍팍한 경제 사정에 시민들의 시름이 더욱 깊어진 한 해였는데요.그래도 잠시나마 기쁨을 느낀 순간이 있었죠?바로 프로야구 삼성라이온즈의 한국시리즈 우승입니다.삼성은 여세를 몰아 2년 연속 우승에 도전합니다.석원 기자입니다.◀리포트▶12년 만의 정상 등극이자, 대구삼성라이온즈파크에서 차지한 첫 한국시리즈 우승.하지 ...",
+   "img": "http://www.bing.com/th?id=ONUT.LZeOpDPtKc8hDXHgBolm2A&pid=News",
+   "url": "https://www.msn.com/ko-kr/news/other/%EC%9A%B0%EC%8A%B9-%EC%9C%BC%EB%A1%9C-%EB%A7%88%EC%B9%9C-%EC%82%BC%EC%84%B1%EB%9D%BC%EC%9D%B4%EC%98%A8%EC%A6%88-2%EB%85%84-%EC%97%B0%EC%86%8D-%EC%A0%95%EC%83%81-%EB%8F%84%EC%A0%84-%EB%82%98%EC%84%A0%EB%8B%A4/ar-AA2ktEHW",
+   "rich": 1,
+   "nv": "https://m.sports.naver.com/kbaseball/article/657/0000059143"
   },
   {
-   "id": "FFSjIxVFNGT19KWE1WaUJmbWRnOUdVV2JpWjZTNA",
-   "t": "[2026년 대구·경북 10대 뉴스]행정통합 진통부터 삼성 라이온즈 우승까지",
-   "src": "뉴시스",
-   "at": "2026.12.29 05:00",
-   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5NdGQwRGg5Ti1uUHVEWU9uRzY4bVVxVDN0MmUyV3NaZklnS2E2UEh1aUNxMFJ1SzJXX2FNWERZeWFxYUpWSkNIOVdwUmJjbGRkRUlPWF9raG1GcXAwaE1TX9IBeEFVX3lxTE5MbWJNYTVtSWhIRlNsQzVscEIwV2ZQdVBPTkhKWmxMdmQ1LUx2S19NaHNoeEtBZk9nTmdlUWROaEgxUU02TDdKcVVQZFU1ajFDWjdYYWlSTUJINEFFSjIxVFNGT19KWE1WaUJmbWRnOUdVV2JpWjZTNA?oc=5",
-   "nv": "https://n.news.naver.com/article/003/0014411068"
+   "id": "b프로야구평균관중1위,삼성라이온즈파크엔특별한게",
+   "t": "프로야구 평균관중 1위, 삼성라이온즈파크엔 특별한 게 있다",
+   "src": "데일리안 on MSN",
+   "at": "2026.12.23 06:05",
+   "sum": "2014년 이후 12년 만에 한국시리즈 우승 트로피를 들어 올리며 명가 재건에 성공한 삼성라이온즈는 올해 성적은 물론 흥행까지 두 마리 토끼를 모두 잡았다.2026년 프로야구 정규시즌 관중은 1277만551명으로 지난해 1231만2519명을 넘어 역대 최다 기록을 새로 썼다. 평균 관중(1만7737명)과 매진 경기 수(전체 720경기 중 345경기) 역시 ...",
+   "img": "http://www.bing.com/th?id=ONUT.ZB_4nUZjTSRNqPYY3X3pFg&pid=News",
+   "url": "https://www.msn.com/ko-kr/sports/%EC%9D%BC%EB%B0%98/%ED%94%84%EB%A1%9C%EC%95%BC%EA%B5%AC-%ED%8F%89%EA%B7%A0%EA%B4%80%EC%A4%91-1%EC%9C%84-%EC%82%BC%EC%84%B1%EB%9D%BC%EC%9D%B4%EC%98%A8%EC%A6%88%ED%8C%8C%ED%81%AC%EC%97%94-%ED%8A%B9%EB%B3%84%ED%95%9C-%EA%B2%8C-%EC%9E%88%EB%8B%A4/ar-AA2kvzHV",
+   "rich": 1,
+   "nv": "https://m.sports.naver.com/kbaseball/article/119/0003169872"
   },
   {
-   "id": "5FWkxnWHRDd3pSLWt3RnpkOHJnOFhzRkYtelg4RQ",
-   "t": "공식 발표 임박! 프로야구, 티빙으로 5년 더 봐야한다…핵심 궁금증은?",
-   "src": "조선일보",
-   "at": "2026.12.29 01:28",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNTFhfTHlUbUhZX1pBUnpnVXdUT2FMUno0dlRwbklTVWpIdWxwbzhTNkFvVzZ5dERDU2Q0MHpFLVdQcDk4WEpmaElGb3VGakRULVV1LWJUOERVVVhHYXBrZ0xHSVg2aG5FWkxnWHRDd3pSLWt3RnpkOHJnOFhzRkYtelg4RQ?oc=5",
-   "nv": "https://m.sports.naver.com/kbaseball/article/076/0004479113"
+   "id": "b[오피셜]삼성이日요미우리이겼다!마타영입전승리",
+   "t": "[오피셜] 삼성이 日 요미우리 이겼다! 마타 영입전 승리는 라이온즈…일본서 수준급 투구→잦은 부상 극복 관건 (종합)",
+   "src": "엑스포츠뉴스",
+   "at": "2026.12.18 18:14",
+   "sum": "(엑스포츠뉴스 김지수 기자) 박진만 감독이 이끄는 삼성 라이온즈가 외국인 투수 브라이언 마타를 영입, 2027시즌 외국인 선수 구성을 완료했다.삼성 구단은 18일 오후 공식 보도자료를 통해 \"1999년생, 베네수엘라 출신의 우완 브라이언 마타가 라이온즈 유니폼을 입는다\"며 \"마타는 계약금 10만달러, 연봉 65만달러, 인센티브 15만달러 등 최대 총액 90만 달러(약 12억원)의 조건에 사인",
+   "img": "http://www.bing.com/th?id=ONUT.dZIQvB2UT2xIwjOwVn2grA&pid=News",
+   "url": "https://www.xportsnews.com/article/2230129",
+   "rich": 1,
+   "nv": "https://m.sports.naver.com/kbaseball/article/311/0002091049"
   },
   {
-   "id": "eHRNZHJjSGlDc1pZUHJob1Y2SlZnTlQ0TEtRSlpB",
-   "t": "삼성 라이온즈의 숨은 과제 두 가지, 포수와 외야수",
-   "src": "매일신문",
-   "at": "2026.12.28 14:20",
-   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9tQW55MXVMYllQZTZMQ194TzlQZW5uMjk5V0ZFMXp3VUQyekhHZmp1eEh4aEhzVFNMNmlHYm9ZVEV4cDNLeHRNZHJjSGlDc1pZUHJob1Y2SlZnTlQ0TEtRSlpB?oc=5",
-   "nv": "https://m.sports.naver.com/kbaseball/article/088/0001048143"
-  },
-  {
-   "id": "lsQXQyU2xwb0x4cWFPQlhPOVlnbUpiR3dZeXhEUQ",
-   "t": "308억 구자욱도, 우승 청부사 패덱도 떠났다… 하지만 삼성은 생각보다 훨씬 잘 버텼다",
-   "src": "파이낸셜뉴스",
-   "at": "2026.12.28 09:00",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE52TGR6Y2FFYk1oT2ROMkZrcDhBSFZURzF3RjROQzQ4WUxhVzl1dmsyaHRKM2loWGFjX0diaWlsQXQyU2xwb0x4cWFPQlhPOVlnbUpiR3dZeXhEUQ?oc=5",
-   "nv": "https://m.sports.naver.com/kbaseball/article/014/0005625174"
-  },
-  {
-   "id": "bUhaV2VSdkRmQ3dOZ1VhS1BzQnhWYWFHYmF1SDdR",
-   "t": "대구경북지역민들, 연고팀 선전에 웃고 국가대표팀 난맥상에 울고",
-   "src": "매일신문",
-   "at": "2026.12.28 06:30",
-   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1WSXpxeU41UldNa01NRG9vYW1kTjhGTWJBbWpfWUo1SlhjV0dfaU9GN0otSUtnV1F4TmJPOUV4d3J1aTVxbUhaV2VSdkRmQ3dOZ1VhS1BzQnhWYWFHYmF1SDdR?oc=5",
-   "nv": "https://m.sports.naver.com/general/article/088/0001048072"
-  },
-  {
-   "id": "VPalY3N0JkYWI4TWRiYzFrVjg0c3liVVBUeTJGRQ",
-   "t": "'최형우 효과'인가…불혹도 두렵지 않은 FA 시장, 나이보다 '실력'",
-   "src": "뉴스1",
-   "at": "2026.12.28 06:00",
-   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5uenRZVU43SXo1YXBlM0VRcVl0QmNkY1RHUnd3UV9QMkd3Z1d2RUNkeVh0NmFIZDFBT1VPalY3N0JkYWI4TWRiYzFrVjg0c3liVVBUeTJGRQ?oc=5",
-   "nv": "https://m.sports.naver.com/kbaseball/article/421/0009366897"
-  },
-  {
-   "id": "ZYNjFpYmpOeGtDN0lsSElTVDRyMVUtRU5NYWgtZw",
-   "t": "[사진]오승환,'매서운 눈빛'",
-   "src": "OSEN",
-   "at": "2026.12.28 01:27",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE0tWlk3QW1qMFoxSHVBY19Va2lxS0oxdnVCN1hpaUlsbUJCQ3lQUk5TSFMtckdCV2ZYNjFpYmpOeGtDN0lsSElTVDRyMVUtRU5NYWgtZw?oc=5",
-   "nv": "https://m.sports.naver.com/kbaseball/article/109/0004282834"
-  },
-  {
-   "id": "FrNGp4UmZwRFZ0SmJ0M0lhM2JhYWlkNFg0bUNRYw",
-   "t": "[사진]윤성환, '안풀리는 하루'",
-   "src": "OSEN",
-   "at": "2026.12.27 21:11",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5lVy10RTk1a0p4cjNKTThxalYtWWstQml5S0JtSkViWXBTUm5QUFFJdFY5d3p3Y1FrNGp4UmZwRFZ0SmJ0M0lhM2JhYWlkNFg0bUNRYw?oc=5",
-   "nv": "https://m.sports.naver.com/kbaseball/article/109/0004091352"
-  },
-  {
-   "id": "dUWFFTY0NPeHd0ZlhrYnlfNlJFNWZFRk5BRG1IVQ",
-   "t": "이원석, 우 하박 타박상 IL 등재...김도환 1군 승격",
-   "src": "OSEN",
-   "at": "2026.12.27 19:51",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5SY1BNZk10XzZpQzZVVkJhYnp4cjk4c0tUSkM4aFRtY2YxWU9tVUtObHZKaFoxeGdUWFFTY0NPeHd0ZlhrYnlfNlJFNWZFRk5BRG1IVQ?oc=5",
-   "nv": "https://m.sports.naver.com/kbaseball/article/109/0004253352"
-  },
-  {
-   "id": "QxaXJhZ0tUUlRGU2RPYlBidl9JaXowZTdacVk5ZQ",
-   "t": "[사진]2타점 김기환,'멀리 도망간다'",
-   "src": "OSEN",
-   "at": "2026.12.27 17:14",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1MSHF4MEZjQjh4YW5vQWFoZS1peTU4UXQxSDJYWmhFYWRQdUpkUm04WjBFWU56QkQxaXJhZ0tUUlRGU2RPYlBidl9JaXowZTdacVk5ZQ?oc=5",
-   "nv": "https://m.sports.naver.com/kbaseball/article/109/0004387986"
-  },
-  {
-   "id": "TcmhUcFV1MVd0Vkplcl95cGJLcThETlloWEd4MFE",
-   "t": "베테랑 강민호는 한 풀었다…삼성, 안방 고민도 풀어야 할 시간",
-   "src": "스포츠경향",
-   "at": "2026.12.27 15:48",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5zV1hkcmNwdEs0VW1jS0owLWtDR2V4T25BUElfakljTmRVdnI4VXJmZWh2VnpuX2I5NjNBSmtkWFh4LWJ0ZHdhRHpfdzVHQU9qaVEtZU5FU1dMU0k0LUHSAWNBVV95cUxOQVZ5SXJuVVRMMGlIb0NRZFc0MGVySXl5N0R3Z1JKY014NTRwczdfTDRKRkVLRGlBZE1kbUZuaW9qdHNQUWFTcmhUcFV1MVd0Vkplcl95cGJLcThETlloWEd4MFE?oc=5",
-   "nv": "https://m.sports.naver.com/kbaseball/article/144/0001156947"
-  },
-  {
-   "id": "ZrQzdkTHBNZXlqc0t1cHBCQTl6QXlpMkJRbHdDbg",
-   "t": "\"삼성을 우승으로 이끌지 않았는가\" 196cm 투수가 롯데 회장님도 웃게 할까…\"롯데 우승에 기여하겠다\" 벌써부터 의욕충만",
-   "src": "마이데일리",
-   "at": "2026.12.27 15:01",
-   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBDQ1VJNE4tQUtyNU9uZW1OQjVtbjN0YlcxUm5naHF3TzgtSmc2ZWZ4VVQ3RXpBSHh4NEN5T1pJcURRR2ZrQzdkTHBNZXlqc0t1cHBCQTl6QXlpMkJRbHdDbg?oc=5",
-   "nv": "https://m.sports.naver.com/wbaseball/article/117/0004136335"
-  },
-  {
-   "id": "NpYnk0ckQtaEN6MWwwd0dsNkJnQzVPTUtCTEVhcg",
-   "t": "페덱 합류에 기대 가득…일본 지바 롯데 감독 \"마침내 인연 닿았다\"",
-   "src": "뉴시스",
-   "at": "2026.12.27 13:35",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1LTGxtUDJ6OXBxLXAyWFV3ZXFmM1JrVmstaDF1TC1jR1BqeFBUWVlWZk9teENhbm5jVHRIeTlya3RFMGM1UmdyRTdhYTlrY2M2cm5Ea2JiMGp6TkNpYnk0ckQtaEN6MWwwd0dsNkJnQzVPTUtCTEVhctIBeEFVX3lxTE1LTGxtUDJ6OXBxLXAyWFV3ZXFmM1JrVmstaDF1TC1jR1BqeFBUWVlWZk9teENhbm5jVHRIeTlya3RFMGM1UmdyRTdhYTlrY2M2cm5Ea2JiMGp6TkNpYnk0ckQtaEN6MWwwd0dsNkJnQzVPTUtCTEVhcg?oc=5",
-   "nv": "https://m.sports.naver.com/wbaseball/article/003/0014408153"
-  },
-  {
-   "id": "Q2JfdnhzeWtkbkxHbVJZNkdXZERCenhSeDNsQkNj",
-   "t": "라팍 개장 첫해부터 함께한 11년…아빠가 된 삼성의 ‘전완근 끝판왕’, 이제 꽃길을 걸을 차례",
-   "src": "Chosunbiz",
-   "at": "2026.12.27 11:11",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNWk9mYjRXZDlTSTdsejBjLTJrN0RJS3oxX1lPNDFzRUJFaWc4eHdKVHZaSHpla2VlT1V2bnBLU0tSTk5WdUFLMkwxUTdLaHBwOXVCSHZmSmFTR1RlekJpMVFzUU5HcFEzTVFDRWI5cnhyNGtiME1fczRpYzMtajJIX3FBRdIBlwFBVV95cUxQTzQ5alg3VGxPSzlvckxDMko2X2JHaWUwZTlDNnRldVFSYXliYUIyYXIzcXI4c0wxRjRuUS1FYWNwLTNUYURxVmg1Y1NIUTR3amJzNzd3dnN3R2pwZHk0RFRMTVlGQjZ5dW0yalQ0LUxncXNxaHg4Q01MQ2JfdnhzeWtkbkxHbVJZNkdXZERCenhSeDNsQkNj?oc=5",
-   "nv": "https://m.sports.naver.com/kbaseball/article/109/0005658487"
+   "id": "b[부고]홍승원(삼성라이온즈투수)씨부친상",
+   "t": "[부고] 홍승원(삼성 라이온즈 투수)씨 부친상",
+   "src": "스타뉴스",
+   "at": "2026.12.18 16:13",
+   "sum": "■ 홍상범씨 별세, 홍승원(삼성 라이온즈 투수)씨 부친상 = 18일, 빈소 인천세종병원 장례식장 특2호실(인천 계양구 계양문화로 20), 발인 20일 오전 6시, 장지 미정, 032-240-8400.",
+   "img": "https://menu.starnewskorea.com/starnews24/static/images/og_starnews.jpg",
+   "url": "https://www.starnewskorea.com/sports/2026/12/18/2026121815013091148",
+   "rich": 1,
+   "nv": "https://m.sports.naver.com/kbaseball/article/108/0003496267"
   }
  ]
 }
