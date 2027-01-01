@@ -274,7 +274,7 @@ function celebrate(g) {
 
 // 자동 업데이트가 멈췄는지: 하루 세 번 도니까 30시간 넘게 성공이 없으면 알린다
 const STALE_H = 30;
-const JOB_NAME = { results: '경기 결과', standings: '순위', players: '선수 기록', box: '박스스코어', push: '알림 보내기' };
+const JOB_NAME = { results: '경기 결과', standings: '순위', players: '선수 기록', box: '박스스코어', push: '알림 보내기', news: '뉴스' };
 const hoursSince = t => t ? (Date.now() - new Date(t)) / 36e5 : Infinity;
 const hm = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 const shortTime = t => new Date(t).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
